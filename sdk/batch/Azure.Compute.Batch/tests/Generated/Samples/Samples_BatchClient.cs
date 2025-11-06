@@ -2110,8 +2110,15 @@ Settings =
 
             JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
             Console.WriteLine(result.GetProperty("id").ToString());
+            Console.WriteLine(result.GetProperty("url").ToString());
             Console.WriteLine(result.GetProperty("eTag").ToString());
+            Console.WriteLine(result.GetProperty("lastModified").ToString());
+            Console.WriteLine(result.GetProperty("creationTime").ToString());
             Console.WriteLine(result.GetProperty("state").ToString());
+            Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+            Console.WriteLine(result.GetProperty("vmSize").ToString());
+            Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+            Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
         }
 
         [Test]
@@ -2126,8 +2133,15 @@ Settings =
 
             JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
             Console.WriteLine(result.GetProperty("id").ToString());
+            Console.WriteLine(result.GetProperty("url").ToString());
             Console.WriteLine(result.GetProperty("eTag").ToString());
+            Console.WriteLine(result.GetProperty("lastModified").ToString());
+            Console.WriteLine(result.GetProperty("creationTime").ToString());
             Console.WriteLine(result.GetProperty("state").ToString());
+            Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+            Console.WriteLine(result.GetProperty("vmSize").ToString());
+            Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+            Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
         }
 
         [Test]
@@ -2164,8 +2178,15 @@ Settings =
 
             JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
             Console.WriteLine(result.GetProperty("id").ToString());
+            Console.WriteLine(result.GetProperty("url").ToString());
             Console.WriteLine(result.GetProperty("eTag").ToString());
+            Console.WriteLine(result.GetProperty("lastModified").ToString());
+            Console.WriteLine(result.GetProperty("creationTime").ToString());
             Console.WriteLine(result.GetProperty("state").ToString());
+            Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+            Console.WriteLine(result.GetProperty("vmSize").ToString());
+            Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+            Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
         }
 
         [Test]
@@ -2180,8 +2201,15 @@ Settings =
 
             JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
             Console.WriteLine(result.GetProperty("id").ToString());
+            Console.WriteLine(result.GetProperty("url").ToString());
             Console.WriteLine(result.GetProperty("eTag").ToString());
+            Console.WriteLine(result.GetProperty("lastModified").ToString());
+            Console.WriteLine(result.GetProperty("creationTime").ToString());
             Console.WriteLine(result.GetProperty("state").ToString());
+            Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+            Console.WriteLine(result.GetProperty("vmSize").ToString());
+            Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+            Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
         }
 
         [Test]
@@ -2218,8 +2246,15 @@ Settings =
 
             JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
             Console.WriteLine(result.GetProperty("id").ToString());
+            Console.WriteLine(result.GetProperty("url").ToString());
             Console.WriteLine(result.GetProperty("eTag").ToString());
+            Console.WriteLine(result.GetProperty("lastModified").ToString());
+            Console.WriteLine(result.GetProperty("creationTime").ToString());
             Console.WriteLine(result.GetProperty("state").ToString());
+            Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+            Console.WriteLine(result.GetProperty("vmSize").ToString());
+            Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+            Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
         }
 
         [Test]
@@ -2234,8 +2269,15 @@ Settings =
 
             JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
             Console.WriteLine(result.GetProperty("id").ToString());
+            Console.WriteLine(result.GetProperty("url").ToString());
             Console.WriteLine(result.GetProperty("eTag").ToString());
+            Console.WriteLine(result.GetProperty("lastModified").ToString());
+            Console.WriteLine(result.GetProperty("creationTime").ToString());
             Console.WriteLine(result.GetProperty("state").ToString());
+            Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+            Console.WriteLine(result.GetProperty("vmSize").ToString());
+            Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+            Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
         }
 
         [Test]
@@ -2272,8 +2314,15 @@ Settings =
 
             JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
             Console.WriteLine(result.GetProperty("id").ToString());
+            Console.WriteLine(result.GetProperty("url").ToString());
             Console.WriteLine(result.GetProperty("eTag").ToString());
+            Console.WriteLine(result.GetProperty("lastModified").ToString());
+            Console.WriteLine(result.GetProperty("creationTime").ToString());
             Console.WriteLine(result.GetProperty("state").ToString());
+            Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+            Console.WriteLine(result.GetProperty("vmSize").ToString());
+            Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+            Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
         }
 
         [Test]
@@ -2288,8 +2337,15 @@ Settings =
 
             JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
             Console.WriteLine(result.GetProperty("id").ToString());
+            Console.WriteLine(result.GetProperty("url").ToString());
             Console.WriteLine(result.GetProperty("eTag").ToString());
+            Console.WriteLine(result.GetProperty("lastModified").ToString());
+            Console.WriteLine(result.GetProperty("creationTime").ToString());
             Console.WriteLine(result.GetProperty("state").ToString());
+            Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+            Console.WriteLine(result.GetProperty("vmSize").ToString());
+            Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+            Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
         }
 
         [Test]
@@ -2326,8 +2382,15 @@ Settings =
 
             JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
             Console.WriteLine(result.GetProperty("id").ToString());
+            Console.WriteLine(result.GetProperty("url").ToString());
             Console.WriteLine(result.GetProperty("eTag").ToString());
+            Console.WriteLine(result.GetProperty("lastModified").ToString());
+            Console.WriteLine(result.GetProperty("creationTime").ToString());
             Console.WriteLine(result.GetProperty("state").ToString());
+            Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+            Console.WriteLine(result.GetProperty("vmSize").ToString());
+            Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+            Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
         }
 
         [Test]
@@ -2342,8 +2405,15 @@ Settings =
 
             JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
             Console.WriteLine(result.GetProperty("id").ToString());
+            Console.WriteLine(result.GetProperty("url").ToString());
             Console.WriteLine(result.GetProperty("eTag").ToString());
+            Console.WriteLine(result.GetProperty("lastModified").ToString());
+            Console.WriteLine(result.GetProperty("creationTime").ToString());
             Console.WriteLine(result.GetProperty("state").ToString());
+            Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+            Console.WriteLine(result.GetProperty("vmSize").ToString());
+            Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+            Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
         }
 
         [Test]
@@ -2380,8 +2450,15 @@ Settings =
 
             JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
             Console.WriteLine(result.GetProperty("id").ToString());
+            Console.WriteLine(result.GetProperty("url").ToString());
             Console.WriteLine(result.GetProperty("eTag").ToString());
+            Console.WriteLine(result.GetProperty("lastModified").ToString());
+            Console.WriteLine(result.GetProperty("creationTime").ToString());
             Console.WriteLine(result.GetProperty("state").ToString());
+            Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+            Console.WriteLine(result.GetProperty("vmSize").ToString());
+            Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+            Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
         }
 
         [Test]
@@ -2396,8 +2473,15 @@ Settings =
 
             JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
             Console.WriteLine(result.GetProperty("id").ToString());
+            Console.WriteLine(result.GetProperty("url").ToString());
             Console.WriteLine(result.GetProperty("eTag").ToString());
+            Console.WriteLine(result.GetProperty("lastModified").ToString());
+            Console.WriteLine(result.GetProperty("creationTime").ToString());
             Console.WriteLine(result.GetProperty("state").ToString());
+            Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+            Console.WriteLine(result.GetProperty("vmSize").ToString());
+            Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+            Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
         }
 
         [Test]
@@ -2434,8 +2518,15 @@ Settings =
 
             JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
             Console.WriteLine(result.GetProperty("id").ToString());
+            Console.WriteLine(result.GetProperty("url").ToString());
             Console.WriteLine(result.GetProperty("eTag").ToString());
+            Console.WriteLine(result.GetProperty("lastModified").ToString());
+            Console.WriteLine(result.GetProperty("creationTime").ToString());
             Console.WriteLine(result.GetProperty("state").ToString());
+            Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+            Console.WriteLine(result.GetProperty("vmSize").ToString());
+            Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+            Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
         }
 
         [Test]
@@ -2450,8 +2541,15 @@ Settings =
 
             JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
             Console.WriteLine(result.GetProperty("id").ToString());
+            Console.WriteLine(result.GetProperty("url").ToString());
             Console.WriteLine(result.GetProperty("eTag").ToString());
+            Console.WriteLine(result.GetProperty("lastModified").ToString());
+            Console.WriteLine(result.GetProperty("creationTime").ToString());
             Console.WriteLine(result.GetProperty("state").ToString());
+            Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+            Console.WriteLine(result.GetProperty("vmSize").ToString());
+            Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+            Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
         }
 
         [Test]
@@ -2488,8 +2586,15 @@ Settings =
 
             JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
             Console.WriteLine(result.GetProperty("id").ToString());
+            Console.WriteLine(result.GetProperty("url").ToString());
             Console.WriteLine(result.GetProperty("eTag").ToString());
+            Console.WriteLine(result.GetProperty("lastModified").ToString());
+            Console.WriteLine(result.GetProperty("creationTime").ToString());
             Console.WriteLine(result.GetProperty("state").ToString());
+            Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+            Console.WriteLine(result.GetProperty("vmSize").ToString());
+            Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+            Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
         }
 
         [Test]
@@ -2504,8 +2609,15 @@ Settings =
 
             JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
             Console.WriteLine(result.GetProperty("id").ToString());
+            Console.WriteLine(result.GetProperty("url").ToString());
             Console.WriteLine(result.GetProperty("eTag").ToString());
+            Console.WriteLine(result.GetProperty("lastModified").ToString());
+            Console.WriteLine(result.GetProperty("creationTime").ToString());
             Console.WriteLine(result.GetProperty("state").ToString());
+            Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+            Console.WriteLine(result.GetProperty("vmSize").ToString());
+            Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+            Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
         }
 
         [Test]
@@ -2542,8 +2654,15 @@ Settings =
 
             JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
             Console.WriteLine(result.GetProperty("id").ToString());
+            Console.WriteLine(result.GetProperty("url").ToString());
             Console.WriteLine(result.GetProperty("eTag").ToString());
+            Console.WriteLine(result.GetProperty("lastModified").ToString());
+            Console.WriteLine(result.GetProperty("creationTime").ToString());
             Console.WriteLine(result.GetProperty("state").ToString());
+            Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+            Console.WriteLine(result.GetProperty("vmSize").ToString());
+            Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+            Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
         }
 
         [Test]
@@ -2558,8 +2677,15 @@ Settings =
 
             JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
             Console.WriteLine(result.GetProperty("id").ToString());
+            Console.WriteLine(result.GetProperty("url").ToString());
             Console.WriteLine(result.GetProperty("eTag").ToString());
+            Console.WriteLine(result.GetProperty("lastModified").ToString());
+            Console.WriteLine(result.GetProperty("creationTime").ToString());
             Console.WriteLine(result.GetProperty("state").ToString());
+            Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+            Console.WriteLine(result.GetProperty("vmSize").ToString());
+            Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+            Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
         }
 
         [Test]
@@ -2952,8 +3078,12 @@ Settings =
 
             JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
             Console.WriteLine(result.GetProperty("id").ToString());
+            Console.WriteLine(result.GetProperty("url").ToString());
             Console.WriteLine(result.GetProperty("eTag").ToString());
+            Console.WriteLine(result.GetProperty("lastModified").ToString());
+            Console.WriteLine(result.GetProperty("creationTime").ToString());
             Console.WriteLine(result.GetProperty("state").ToString());
+            Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
             Console.WriteLine(result.GetProperty("poolInfo").ToString());
         }
 
@@ -2969,8 +3099,12 @@ Settings =
 
             JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
             Console.WriteLine(result.GetProperty("id").ToString());
+            Console.WriteLine(result.GetProperty("url").ToString());
             Console.WriteLine(result.GetProperty("eTag").ToString());
+            Console.WriteLine(result.GetProperty("lastModified").ToString());
+            Console.WriteLine(result.GetProperty("creationTime").ToString());
             Console.WriteLine(result.GetProperty("state").ToString());
+            Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
             Console.WriteLine(result.GetProperty("poolInfo").ToString());
         }
 
@@ -3832,9 +3966,14 @@ Value = "myvalue",
 
             JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
             Console.WriteLine(result.GetProperty("id").ToString());
+            Console.WriteLine(result.GetProperty("url").ToString());
             Console.WriteLine(result.GetProperty("eTag").ToString());
+            Console.WriteLine(result.GetProperty("lastModified").ToString());
+            Console.WriteLine(result.GetProperty("creationTime").ToString());
             Console.WriteLine(result.GetProperty("state").ToString());
+            Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
             Console.WriteLine(result.GetProperty("jobSpecification").GetProperty("poolInfo").ToString());
+            Console.WriteLine(result.GetProperty("executionInfo").ToString());
         }
 
         [Test]
@@ -3849,9 +3988,14 @@ Value = "myvalue",
 
             JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
             Console.WriteLine(result.GetProperty("id").ToString());
+            Console.WriteLine(result.GetProperty("url").ToString());
             Console.WriteLine(result.GetProperty("eTag").ToString());
+            Console.WriteLine(result.GetProperty("lastModified").ToString());
+            Console.WriteLine(result.GetProperty("creationTime").ToString());
             Console.WriteLine(result.GetProperty("state").ToString());
+            Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
             Console.WriteLine(result.GetProperty("jobSpecification").GetProperty("poolInfo").ToString());
+            Console.WriteLine(result.GetProperty("executionInfo").ToString());
         }
 
         [Test]
@@ -5824,8 +5968,13 @@ new BatchTaskCreateOptions("simple3", "cmd /c dir /s")
 
             JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
             Console.WriteLine(result.GetProperty("id").ToString());
+            Console.WriteLine(result.GetProperty("url").ToString());
             Console.WriteLine(result.GetProperty("eTag").ToString());
+            Console.WriteLine(result.GetProperty("lastModified").ToString());
+            Console.WriteLine(result.GetProperty("creationTime").ToString());
             Console.WriteLine(result.GetProperty("state").ToString());
+            Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+            Console.WriteLine(result.GetProperty("commandLine").ToString());
         }
 
         [Test]
@@ -5840,8 +5989,13 @@ new BatchTaskCreateOptions("simple3", "cmd /c dir /s")
 
             JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
             Console.WriteLine(result.GetProperty("id").ToString());
+            Console.WriteLine(result.GetProperty("url").ToString());
             Console.WriteLine(result.GetProperty("eTag").ToString());
+            Console.WriteLine(result.GetProperty("lastModified").ToString());
+            Console.WriteLine(result.GetProperty("creationTime").ToString());
             Console.WriteLine(result.GetProperty("state").ToString());
+            Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+            Console.WriteLine(result.GetProperty("commandLine").ToString());
         }
 
         [Test]
@@ -6258,7 +6412,19 @@ new BatchTaskCreateOptions("simple3", "cmd /c dir /s")
 
             JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
             Console.WriteLine(result.GetProperty("id").ToString());
+            Console.WriteLine(result.GetProperty("url").ToString());
             Console.WriteLine(result.GetProperty("state").ToString());
+            Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+            Console.WriteLine(result.GetProperty("lastBootTime").ToString());
+            Console.WriteLine(result.GetProperty("allocationTime").ToString());
+            Console.WriteLine(result.GetProperty("ipAddress").ToString());
+            Console.WriteLine(result.GetProperty("ipv6Address").ToString());
+            Console.WriteLine(result.GetProperty("affinityId").ToString());
+            Console.WriteLine(result.GetProperty("vmSize").ToString());
+            Console.WriteLine(result.GetProperty("totalTasksRun").ToString());
+            Console.WriteLine(result.GetProperty("nodeAgentInfo").GetProperty("version").ToString());
+            Console.WriteLine(result.GetProperty("nodeAgentInfo").GetProperty("lastUpdateTime").ToString());
+            Console.WriteLine(result.GetProperty("virtualMachineInfo").ToString());
         }
 
         [Test]
@@ -6273,7 +6439,19 @@ new BatchTaskCreateOptions("simple3", "cmd /c dir /s")
 
             JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
             Console.WriteLine(result.GetProperty("id").ToString());
+            Console.WriteLine(result.GetProperty("url").ToString());
             Console.WriteLine(result.GetProperty("state").ToString());
+            Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+            Console.WriteLine(result.GetProperty("lastBootTime").ToString());
+            Console.WriteLine(result.GetProperty("allocationTime").ToString());
+            Console.WriteLine(result.GetProperty("ipAddress").ToString());
+            Console.WriteLine(result.GetProperty("ipv6Address").ToString());
+            Console.WriteLine(result.GetProperty("affinityId").ToString());
+            Console.WriteLine(result.GetProperty("vmSize").ToString());
+            Console.WriteLine(result.GetProperty("totalTasksRun").ToString());
+            Console.WriteLine(result.GetProperty("nodeAgentInfo").GetProperty("version").ToString());
+            Console.WriteLine(result.GetProperty("nodeAgentInfo").GetProperty("lastUpdateTime").ToString());
+            Console.WriteLine(result.GetProperty("virtualMachineInfo").ToString());
         }
 
         [Test]
@@ -6310,7 +6488,19 @@ new BatchTaskCreateOptions("simple3", "cmd /c dir /s")
 
             JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
             Console.WriteLine(result.GetProperty("id").ToString());
+            Console.WriteLine(result.GetProperty("url").ToString());
             Console.WriteLine(result.GetProperty("state").ToString());
+            Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+            Console.WriteLine(result.GetProperty("lastBootTime").ToString());
+            Console.WriteLine(result.GetProperty("allocationTime").ToString());
+            Console.WriteLine(result.GetProperty("ipAddress").ToString());
+            Console.WriteLine(result.GetProperty("ipv6Address").ToString());
+            Console.WriteLine(result.GetProperty("affinityId").ToString());
+            Console.WriteLine(result.GetProperty("vmSize").ToString());
+            Console.WriteLine(result.GetProperty("totalTasksRun").ToString());
+            Console.WriteLine(result.GetProperty("nodeAgentInfo").GetProperty("version").ToString());
+            Console.WriteLine(result.GetProperty("nodeAgentInfo").GetProperty("lastUpdateTime").ToString());
+            Console.WriteLine(result.GetProperty("virtualMachineInfo").ToString());
         }
 
         [Test]
@@ -6325,7 +6515,19 @@ new BatchTaskCreateOptions("simple3", "cmd /c dir /s")
 
             JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
             Console.WriteLine(result.GetProperty("id").ToString());
+            Console.WriteLine(result.GetProperty("url").ToString());
             Console.WriteLine(result.GetProperty("state").ToString());
+            Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+            Console.WriteLine(result.GetProperty("lastBootTime").ToString());
+            Console.WriteLine(result.GetProperty("allocationTime").ToString());
+            Console.WriteLine(result.GetProperty("ipAddress").ToString());
+            Console.WriteLine(result.GetProperty("ipv6Address").ToString());
+            Console.WriteLine(result.GetProperty("affinityId").ToString());
+            Console.WriteLine(result.GetProperty("vmSize").ToString());
+            Console.WriteLine(result.GetProperty("totalTasksRun").ToString());
+            Console.WriteLine(result.GetProperty("nodeAgentInfo").GetProperty("version").ToString());
+            Console.WriteLine(result.GetProperty("nodeAgentInfo").GetProperty("lastUpdateTime").ToString());
+            Console.WriteLine(result.GetProperty("virtualMachineInfo").ToString());
         }
 
         [Test]
@@ -6856,8 +7058,15 @@ new BatchTaskCreateOptions("simple3", "cmd /c dir /s")
             {
                 JsonElement result = JsonDocument.Parse(item.ToStream()).RootElement;
                 Console.WriteLine(result.GetProperty("id").ToString());
+                Console.WriteLine(result.GetProperty("url").ToString());
                 Console.WriteLine(result.GetProperty("eTag").ToString());
+                Console.WriteLine(result.GetProperty("lastModified").ToString());
+                Console.WriteLine(result.GetProperty("creationTime").ToString());
                 Console.WriteLine(result.GetProperty("state").ToString());
+                Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+                Console.WriteLine(result.GetProperty("vmSize").ToString());
+                Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+                Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
             }
         }
 
@@ -6873,8 +7082,15 @@ new BatchTaskCreateOptions("simple3", "cmd /c dir /s")
             {
                 JsonElement result = JsonDocument.Parse(item.ToStream()).RootElement;
                 Console.WriteLine(result.GetProperty("id").ToString());
+                Console.WriteLine(result.GetProperty("url").ToString());
                 Console.WriteLine(result.GetProperty("eTag").ToString());
+                Console.WriteLine(result.GetProperty("lastModified").ToString());
+                Console.WriteLine(result.GetProperty("creationTime").ToString());
                 Console.WriteLine(result.GetProperty("state").ToString());
+                Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+                Console.WriteLine(result.GetProperty("vmSize").ToString());
+                Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+                Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
             }
         }
 
@@ -7034,8 +7250,12 @@ new BatchTaskCreateOptions("simple3", "cmd /c dir /s")
             {
                 JsonElement result = JsonDocument.Parse(item.ToStream()).RootElement;
                 Console.WriteLine(result.GetProperty("id").ToString());
+                Console.WriteLine(result.GetProperty("url").ToString());
                 Console.WriteLine(result.GetProperty("eTag").ToString());
+                Console.WriteLine(result.GetProperty("lastModified").ToString());
+                Console.WriteLine(result.GetProperty("creationTime").ToString());
                 Console.WriteLine(result.GetProperty("state").ToString());
+                Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
                 Console.WriteLine(result.GetProperty("poolInfo").ToString());
             }
         }
@@ -7052,8 +7272,12 @@ new BatchTaskCreateOptions("simple3", "cmd /c dir /s")
             {
                 JsonElement result = JsonDocument.Parse(item.ToStream()).RootElement;
                 Console.WriteLine(result.GetProperty("id").ToString());
+                Console.WriteLine(result.GetProperty("url").ToString());
                 Console.WriteLine(result.GetProperty("eTag").ToString());
+                Console.WriteLine(result.GetProperty("lastModified").ToString());
+                Console.WriteLine(result.GetProperty("creationTime").ToString());
                 Console.WriteLine(result.GetProperty("state").ToString());
+                Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
                 Console.WriteLine(result.GetProperty("poolInfo").ToString());
             }
         }
@@ -7096,8 +7320,12 @@ new BatchTaskCreateOptions("simple3", "cmd /c dir /s")
             {
                 JsonElement result = JsonDocument.Parse(item.ToStream()).RootElement;
                 Console.WriteLine(result.GetProperty("id").ToString());
+                Console.WriteLine(result.GetProperty("url").ToString());
                 Console.WriteLine(result.GetProperty("eTag").ToString());
+                Console.WriteLine(result.GetProperty("lastModified").ToString());
+                Console.WriteLine(result.GetProperty("creationTime").ToString());
                 Console.WriteLine(result.GetProperty("state").ToString());
+                Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
                 Console.WriteLine(result.GetProperty("poolInfo").ToString());
             }
         }
@@ -7114,8 +7342,12 @@ new BatchTaskCreateOptions("simple3", "cmd /c dir /s")
             {
                 JsonElement result = JsonDocument.Parse(item.ToStream()).RootElement;
                 Console.WriteLine(result.GetProperty("id").ToString());
+                Console.WriteLine(result.GetProperty("url").ToString());
                 Console.WriteLine(result.GetProperty("eTag").ToString());
+                Console.WriteLine(result.GetProperty("lastModified").ToString());
+                Console.WriteLine(result.GetProperty("creationTime").ToString());
                 Console.WriteLine(result.GetProperty("state").ToString());
+                Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
                 Console.WriteLine(result.GetProperty("poolInfo").ToString());
             }
         }
@@ -7214,9 +7446,14 @@ new BatchTaskCreateOptions("simple3", "cmd /c dir /s")
             {
                 JsonElement result = JsonDocument.Parse(item.ToStream()).RootElement;
                 Console.WriteLine(result.GetProperty("id").ToString());
+                Console.WriteLine(result.GetProperty("url").ToString());
                 Console.WriteLine(result.GetProperty("eTag").ToString());
+                Console.WriteLine(result.GetProperty("lastModified").ToString());
+                Console.WriteLine(result.GetProperty("creationTime").ToString());
                 Console.WriteLine(result.GetProperty("state").ToString());
+                Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
                 Console.WriteLine(result.GetProperty("jobSpecification").GetProperty("poolInfo").ToString());
+                Console.WriteLine(result.GetProperty("executionInfo").ToString());
             }
         }
 
@@ -7232,9 +7469,14 @@ new BatchTaskCreateOptions("simple3", "cmd /c dir /s")
             {
                 JsonElement result = JsonDocument.Parse(item.ToStream()).RootElement;
                 Console.WriteLine(result.GetProperty("id").ToString());
+                Console.WriteLine(result.GetProperty("url").ToString());
                 Console.WriteLine(result.GetProperty("eTag").ToString());
+                Console.WriteLine(result.GetProperty("lastModified").ToString());
+                Console.WriteLine(result.GetProperty("creationTime").ToString());
                 Console.WriteLine(result.GetProperty("state").ToString());
+                Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
                 Console.WriteLine(result.GetProperty("jobSpecification").GetProperty("poolInfo").ToString());
+                Console.WriteLine(result.GetProperty("executionInfo").ToString());
             }
         }
 
@@ -7276,8 +7518,13 @@ new BatchTaskCreateOptions("simple3", "cmd /c dir /s")
             {
                 JsonElement result = JsonDocument.Parse(item.ToStream()).RootElement;
                 Console.WriteLine(result.GetProperty("id").ToString());
+                Console.WriteLine(result.GetProperty("url").ToString());
                 Console.WriteLine(result.GetProperty("eTag").ToString());
+                Console.WriteLine(result.GetProperty("lastModified").ToString());
+                Console.WriteLine(result.GetProperty("creationTime").ToString());
                 Console.WriteLine(result.GetProperty("state").ToString());
+                Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+                Console.WriteLine(result.GetProperty("commandLine").ToString());
             }
         }
 
@@ -7293,8 +7540,13 @@ new BatchTaskCreateOptions("simple3", "cmd /c dir /s")
             {
                 JsonElement result = JsonDocument.Parse(item.ToStream()).RootElement;
                 Console.WriteLine(result.GetProperty("id").ToString());
+                Console.WriteLine(result.GetProperty("url").ToString());
                 Console.WriteLine(result.GetProperty("eTag").ToString());
+                Console.WriteLine(result.GetProperty("lastModified").ToString());
+                Console.WriteLine(result.GetProperty("creationTime").ToString());
                 Console.WriteLine(result.GetProperty("state").ToString());
+                Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+                Console.WriteLine(result.GetProperty("commandLine").ToString());
             }
         }
 
@@ -7448,7 +7700,19 @@ new BatchTaskCreateOptions("simple3", "cmd /c dir /s")
             {
                 JsonElement result = JsonDocument.Parse(item.ToStream()).RootElement;
                 Console.WriteLine(result.GetProperty("id").ToString());
+                Console.WriteLine(result.GetProperty("url").ToString());
                 Console.WriteLine(result.GetProperty("state").ToString());
+                Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+                Console.WriteLine(result.GetProperty("lastBootTime").ToString());
+                Console.WriteLine(result.GetProperty("allocationTime").ToString());
+                Console.WriteLine(result.GetProperty("ipAddress").ToString());
+                Console.WriteLine(result.GetProperty("ipv6Address").ToString());
+                Console.WriteLine(result.GetProperty("affinityId").ToString());
+                Console.WriteLine(result.GetProperty("vmSize").ToString());
+                Console.WriteLine(result.GetProperty("totalTasksRun").ToString());
+                Console.WriteLine(result.GetProperty("nodeAgentInfo").GetProperty("version").ToString());
+                Console.WriteLine(result.GetProperty("nodeAgentInfo").GetProperty("lastUpdateTime").ToString());
+                Console.WriteLine(result.GetProperty("virtualMachineInfo").ToString());
             }
         }
 
@@ -7464,7 +7728,19 @@ new BatchTaskCreateOptions("simple3", "cmd /c dir /s")
             {
                 JsonElement result = JsonDocument.Parse(item.ToStream()).RootElement;
                 Console.WriteLine(result.GetProperty("id").ToString());
+                Console.WriteLine(result.GetProperty("url").ToString());
                 Console.WriteLine(result.GetProperty("state").ToString());
+                Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+                Console.WriteLine(result.GetProperty("lastBootTime").ToString());
+                Console.WriteLine(result.GetProperty("allocationTime").ToString());
+                Console.WriteLine(result.GetProperty("ipAddress").ToString());
+                Console.WriteLine(result.GetProperty("ipv6Address").ToString());
+                Console.WriteLine(result.GetProperty("affinityId").ToString());
+                Console.WriteLine(result.GetProperty("vmSize").ToString());
+                Console.WriteLine(result.GetProperty("totalTasksRun").ToString());
+                Console.WriteLine(result.GetProperty("nodeAgentInfo").GetProperty("version").ToString());
+                Console.WriteLine(result.GetProperty("nodeAgentInfo").GetProperty("lastUpdateTime").ToString());
+                Console.WriteLine(result.GetProperty("virtualMachineInfo").ToString());
             }
         }
 

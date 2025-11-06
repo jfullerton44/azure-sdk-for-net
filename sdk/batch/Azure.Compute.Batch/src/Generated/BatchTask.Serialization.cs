@@ -44,7 +44,7 @@ namespace Azure.Compute.Batch
                 writer.WritePropertyName("displayName"u8);
                 writer.WriteStringValue(DisplayName);
             }
-            if (options.Format != "W" && Optional.IsDefined(Uri))
+            if (options.Format != "W")
             {
                 writer.WritePropertyName("url"u8);
                 writer.WriteStringValue(Uri.AbsoluteUri);
@@ -54,15 +54,15 @@ namespace Azure.Compute.Batch
                 writer.WritePropertyName("eTag"u8);
                 writer.WriteStringValue(ETag.ToString());
             }
-            if (options.Format != "W" && Optional.IsDefined(LastModified))
+            if (options.Format != "W")
             {
                 writer.WritePropertyName("lastModified"u8);
-                writer.WriteStringValue(LastModified.Value, "O");
+                writer.WriteStringValue(LastModified, "O");
             }
-            if (options.Format != "W" && Optional.IsDefined(CreationTime))
+            if (options.Format != "W")
             {
                 writer.WritePropertyName("creationTime"u8);
-                writer.WriteStringValue(CreationTime.Value, "O");
+                writer.WriteStringValue(CreationTime, "O");
             }
             if (options.Format != "W" && Optional.IsDefined(ExitConditions))
             {
@@ -74,10 +74,10 @@ namespace Azure.Compute.Batch
                 writer.WritePropertyName("state"u8);
                 writer.WriteStringValue(State.ToString());
             }
-            if (options.Format != "W" && Optional.IsDefined(StateTransitionTime))
+            if (options.Format != "W")
             {
                 writer.WritePropertyName("stateTransitionTime"u8);
-                writer.WriteStringValue(StateTransitionTime.Value, "O");
+                writer.WriteStringValue(StateTransitionTime, "O");
             }
             if (options.Format != "W" && Optional.IsDefined(PreviousState))
             {
@@ -89,7 +89,7 @@ namespace Azure.Compute.Batch
                 writer.WritePropertyName("previousStateTransitionTime"u8);
                 writer.WriteStringValue(PreviousStateTransitionTime.Value, "O");
             }
-            if (options.Format != "W" && Optional.IsDefined(CommandLine))
+            if (options.Format != "W")
             {
                 writer.WritePropertyName("commandLine"u8);
                 writer.WriteStringValue(CommandLine);
@@ -230,11 +230,11 @@ namespace Azure.Compute.Batch
             string displayName = default;
             Uri url = default;
             ETag eTag = default;
-            DateTimeOffset? lastModified = default;
-            DateTimeOffset? creationTime = default;
+            DateTimeOffset lastModified = default;
+            DateTimeOffset creationTime = default;
             ExitConditions exitConditions = default;
             BatchTaskState state = default;
-            DateTimeOffset? stateTransitionTime = default;
+            DateTimeOffset stateTransitionTime = default;
             BatchTaskState? previousState = default;
             DateTimeOffset? previousStateTransitionTime = default;
             string commandLine = default;
@@ -269,10 +269,6 @@ namespace Azure.Compute.Batch
                 }
                 if (property.NameEquals("url"u8))
                 {
-                    if (property.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
                     url = new Uri(property.Value.GetString());
                     continue;
                 }
@@ -283,19 +279,11 @@ namespace Azure.Compute.Batch
                 }
                 if (property.NameEquals("lastModified"u8))
                 {
-                    if (property.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
                     lastModified = property.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (property.NameEquals("creationTime"u8))
                 {
-                    if (property.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
                     creationTime = property.Value.GetDateTimeOffset("O");
                     continue;
                 }
@@ -315,10 +303,6 @@ namespace Azure.Compute.Batch
                 }
                 if (property.NameEquals("stateTransitionTime"u8))
                 {
-                    if (property.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
                     stateTransitionTime = property.Value.GetDateTimeOffset("O");
                     continue;
                 }

@@ -47,15 +47,8 @@ namespace Azure.Compute.Batch
         private IDictionary<string, BinaryData> _serializedAdditionalRawData;
 
         /// <summary> Initializes a new instance of <see cref="BatchNode"/>. </summary>
-        /// <param name="id"> The ID of the Compute Node. Every Compute Node that is added to a Pool is assigned a unique ID. Whenever a Compute Node is removed from a Pool, all of its local files are deleted, and the ID is reclaimed and could be reused for new Compute Nodes. </param>
-        /// <param name="state"> The current state of the Compute Node. The Spot/Low-priority Compute Node has been preempted. Tasks which were running on the Compute Node when it was preempted will be rescheduled when another Compute Node becomes available. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
-        internal BatchNode(string id, BatchNodeState state)
+        internal BatchNode()
         {
-            Argument.AssertNotNull(id, nameof(id));
-
-            Id = id;
-            State = state;
             RecentTasks = new ChangeTrackingList<BatchTaskInfo>();
             Errors = new ChangeTrackingList<BatchNodeError>();
         }
@@ -85,7 +78,7 @@ namespace Azure.Compute.Batch
         /// <param name="nodeAgentInfo"> Information about the Compute Node agent version and the time the Compute Node upgraded to a new version. </param>
         /// <param name="virtualMachineInfo"> Info about the current state of the virtual machine. </param>
         /// <param name="serializedAdditionalRawData"> Keeps track of any properties unknown to the library. </param>
-        internal BatchNode(string id, Uri uri, BatchNodeState state, SchedulingState? schedulingState, DateTimeOffset? stateTransitionTime, DateTimeOffset? lastBootTime, DateTimeOffset? allocationTime, IPAddress ipAddress, IPAddress ipv6Address, string affinityId, string vmSize, int? totalTasksRun, int? runningTasksCount, int? runningTaskSlotsCount, int? totalTasksSucceeded, IReadOnlyList<BatchTaskInfo> recentTasks, BatchStartTask startTask, BatchStartTaskInfo startTaskInfo, IReadOnlyList<BatchNodeError> errors, bool? isDedicated, BatchNodeEndpointConfiguration endpointConfiguration, BatchNodeAgentInfo nodeAgentInfo, VirtualMachineInfo virtualMachineInfo, IDictionary<string, BinaryData> serializedAdditionalRawData)
+        internal BatchNode(string id, Uri uri, BatchNodeState state, SchedulingState? schedulingState, DateTimeOffset stateTransitionTime, DateTimeOffset lastBootTime, DateTimeOffset allocationTime, IPAddress ipAddress, IPAddress ipv6Address, string affinityId, string vmSize, int totalTasksRun, int? runningTasksCount, int? runningTaskSlotsCount, int? totalTasksSucceeded, IReadOnlyList<BatchTaskInfo> recentTasks, BatchStartTask startTask, BatchStartTaskInfo startTaskInfo, IReadOnlyList<BatchNodeError> errors, bool? isDedicated, BatchNodeEndpointConfiguration endpointConfiguration, BatchNodeAgentInfo nodeAgentInfo, VirtualMachineInfo virtualMachineInfo, IDictionary<string, BinaryData> serializedAdditionalRawData)
         {
             Id = id;
             Uri = uri;
@@ -113,11 +106,6 @@ namespace Azure.Compute.Batch
             _serializedAdditionalRawData = serializedAdditionalRawData;
         }
 
-        /// <summary> Initializes a new instance of <see cref="BatchNode"/> for deserialization. </summary>
-        internal BatchNode()
-        {
-        }
-
         /// <summary> The ID of the Compute Node. Every Compute Node that is added to a Pool is assigned a unique ID. Whenever a Compute Node is removed from a Pool, all of its local files are deleted, and the ID is reclaimed and could be reused for new Compute Nodes. </summary>
         public string Id { get; }
         /// <summary> The URL of the Compute Node. </summary>
@@ -127,11 +115,11 @@ namespace Azure.Compute.Batch
         /// <summary> Whether the Compute Node is available for Task scheduling. </summary>
         public SchedulingState? SchedulingState { get; }
         /// <summary> The time at which the Compute Node entered its current state. </summary>
-        public DateTimeOffset? StateTransitionTime { get; }
+        public DateTimeOffset StateTransitionTime { get; }
         /// <summary> The last time at which the Compute Node was started. This property may not be present if the Compute Node state is unusable. </summary>
-        public DateTimeOffset? LastBootTime { get; }
+        public DateTimeOffset LastBootTime { get; }
         /// <summary> The time at which this Compute Node was allocated to the Pool. This is the time when the Compute Node was initially allocated and doesn't change once set. It is not updated when the Compute Node is service healed or preempted. </summary>
-        public DateTimeOffset? AllocationTime { get; }
+        public DateTimeOffset AllocationTime { get; }
         /// <summary> The IP address that other Nodes can use to communicate with this Compute Node. Every Compute Node that is added to a Pool is assigned a unique IP address. Whenever a Compute Node is removed from a Pool, all of its local files are deleted, and the IP address is reclaimed and could be reused for new Compute Nodes. </summary>
         public IPAddress IpAddress { get; }
         /// <summary> The IPv6 address that other Nodes can use to communicate with this Compute Node. Every Compute Node that is added to a Pool is assigned a unique IP address. Whenever a Compute Node is removed from a Pool, all of its local files are deleted, and the IP address is reclaimed and could be reused for new Compute Nodes. This property will not be present if the Pool is not configured for IPv6. </summary>
@@ -141,7 +129,7 @@ namespace Azure.Compute.Batch
         /// <summary> The size of the virtual machine hosting the Compute Node. For information about available sizes of virtual machines in Pools, see Choose a VM size for Compute Nodes in an Azure Batch Pool (https://learn.microsoft.com/azure/batch/batch-pool-vm-sizes). </summary>
         public string VmSize { get; }
         /// <summary> The total number of Job Tasks completed on the Compute Node. This includes Job Manager Tasks and normal Tasks, but not Job Preparation, Job Release or Start Tasks. </summary>
-        public int? TotalTasksRun { get; }
+        public int TotalTasksRun { get; }
         /// <summary> The total number of currently running Job Tasks on the Compute Node. This includes Job Manager Tasks and normal Tasks, but not Job Preparation, Job Release or Start Tasks. </summary>
         public int? RunningTasksCount { get; }
         /// <summary> The total number of scheduling slots used by currently running Job Tasks on the Compute Node. This includes Job Manager Tasks and normal Tasks, but not Job Preparation, Job Release or Start Tasks. </summary>

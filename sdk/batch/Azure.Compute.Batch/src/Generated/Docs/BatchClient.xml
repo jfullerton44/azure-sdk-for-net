@@ -2123,8 +2123,15 @@ Response response = await client.GetPoolAsync("pool", null, DateTimeOffset.Parse
 
 JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
 Console.WriteLine(result.GetProperty("id").ToString());
+Console.WriteLine(result.GetProperty("url").ToString());
 Console.WriteLine(result.GetProperty("eTag").ToString());
+Console.WriteLine(result.GetProperty("lastModified").ToString());
+Console.WriteLine(result.GetProperty("creationTime").ToString());
 Console.WriteLine(result.GetProperty("state").ToString());
+Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+Console.WriteLine(result.GetProperty("vmSize").ToString());
+Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
 ]]></code>
 This sample shows how to call GetPoolAsync and parse the result.
 <code><![CDATA[
@@ -2136,8 +2143,15 @@ Response response = await client.GetPoolAsync("pool", null, DateTimeOffset.Parse
 
 JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
 Console.WriteLine(result.GetProperty("id").ToString());
+Console.WriteLine(result.GetProperty("url").ToString());
 Console.WriteLine(result.GetProperty("eTag").ToString());
+Console.WriteLine(result.GetProperty("lastModified").ToString());
+Console.WriteLine(result.GetProperty("creationTime").ToString());
 Console.WriteLine(result.GetProperty("state").ToString());
+Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+Console.WriteLine(result.GetProperty("vmSize").ToString());
+Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
 ]]></code>
 This sample shows how to call GetPoolAsync and parse the result.
 <code><![CDATA[
@@ -2149,8 +2163,15 @@ Response response = await client.GetPoolAsync("pool", null, DateTimeOffset.Parse
 
 JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
 Console.WriteLine(result.GetProperty("id").ToString());
+Console.WriteLine(result.GetProperty("url").ToString());
 Console.WriteLine(result.GetProperty("eTag").ToString());
+Console.WriteLine(result.GetProperty("lastModified").ToString());
+Console.WriteLine(result.GetProperty("creationTime").ToString());
 Console.WriteLine(result.GetProperty("state").ToString());
+Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+Console.WriteLine(result.GetProperty("vmSize").ToString());
+Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
 ]]></code>
 This sample shows how to call GetPoolAsync and parse the result.
 <code><![CDATA[
@@ -2162,8 +2183,15 @@ Response response = await client.GetPoolAsync("pool", null, DateTimeOffset.Parse
 
 JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
 Console.WriteLine(result.GetProperty("id").ToString());
+Console.WriteLine(result.GetProperty("url").ToString());
 Console.WriteLine(result.GetProperty("eTag").ToString());
+Console.WriteLine(result.GetProperty("lastModified").ToString());
+Console.WriteLine(result.GetProperty("creationTime").ToString());
 Console.WriteLine(result.GetProperty("state").ToString());
+Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+Console.WriteLine(result.GetProperty("vmSize").ToString());
+Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
 ]]></code>
 This sample shows how to call GetPoolAsync and parse the result.
 <code><![CDATA[
@@ -2175,8 +2203,15 @@ Response response = await client.GetPoolAsync("pool", null, DateTimeOffset.Parse
 
 JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
 Console.WriteLine(result.GetProperty("id").ToString());
+Console.WriteLine(result.GetProperty("url").ToString());
 Console.WriteLine(result.GetProperty("eTag").ToString());
+Console.WriteLine(result.GetProperty("lastModified").ToString());
+Console.WriteLine(result.GetProperty("creationTime").ToString());
 Console.WriteLine(result.GetProperty("state").ToString());
+Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+Console.WriteLine(result.GetProperty("vmSize").ToString());
+Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
 ]]></code>
 This sample shows how to call GetPoolAsync and parse the result.
 <code><![CDATA[
@@ -2188,8 +2223,15 @@ Response response = await client.GetPoolAsync("mypool001", null, DateTimeOffset.
 
 JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
 Console.WriteLine(result.GetProperty("id").ToString());
+Console.WriteLine(result.GetProperty("url").ToString());
 Console.WriteLine(result.GetProperty("eTag").ToString());
+Console.WriteLine(result.GetProperty("lastModified").ToString());
+Console.WriteLine(result.GetProperty("creationTime").ToString());
 Console.WriteLine(result.GetProperty("state").ToString());
+Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+Console.WriteLine(result.GetProperty("vmSize").ToString());
+Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
 ]]></code>
 This sample shows how to call GetPoolAsync and parse the result.
 <code><![CDATA[
@@ -2201,8 +2243,15 @@ Response response = await client.GetPoolAsync("pool", null, DateTimeOffset.Parse
 
 JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
 Console.WriteLine(result.GetProperty("id").ToString());
+Console.WriteLine(result.GetProperty("url").ToString());
 Console.WriteLine(result.GetProperty("eTag").ToString());
+Console.WriteLine(result.GetProperty("lastModified").ToString());
+Console.WriteLine(result.GetProperty("creationTime").ToString());
 Console.WriteLine(result.GetProperty("state").ToString());
+Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+Console.WriteLine(result.GetProperty("vmSize").ToString());
+Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
 ]]></code>
 This sample shows how to call GetPoolAsync and parse the result.
 <code><![CDATA[
@@ -2214,8 +2263,15 @@ Response response = await client.GetPoolAsync("mypool001", null, DateTimeOffset.
 
 JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
 Console.WriteLine(result.GetProperty("id").ToString());
+Console.WriteLine(result.GetProperty("url").ToString());
 Console.WriteLine(result.GetProperty("eTag").ToString());
+Console.WriteLine(result.GetProperty("lastModified").ToString());
+Console.WriteLine(result.GetProperty("creationTime").ToString());
 Console.WriteLine(result.GetProperty("state").ToString());
+Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+Console.WriteLine(result.GetProperty("vmSize").ToString());
+Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
 ]]></code>
 This sample shows how to call GetPoolAsync and parse the result.
 <code><![CDATA[
@@ -2227,8 +2283,15 @@ Response response = await client.GetPoolAsync("pool", null, DateTimeOffset.Parse
 
 JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
 Console.WriteLine(result.GetProperty("id").ToString());
+Console.WriteLine(result.GetProperty("url").ToString());
 Console.WriteLine(result.GetProperty("eTag").ToString());
+Console.WriteLine(result.GetProperty("lastModified").ToString());
+Console.WriteLine(result.GetProperty("creationTime").ToString());
 Console.WriteLine(result.GetProperty("state").ToString());
+Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+Console.WriteLine(result.GetProperty("vmSize").ToString());
+Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
 ]]></code></example>
     </member>
     <member name="GetPool(string,TimeSpan?,DateTimeOffset?,IEnumerable{string},IEnumerable{string},RequestConditions,RequestContext)">
@@ -2243,8 +2306,15 @@ Response response = client.GetPool("pool", null, DateTimeOffset.Parse("Fri, 28 A
 
 JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
 Console.WriteLine(result.GetProperty("id").ToString());
+Console.WriteLine(result.GetProperty("url").ToString());
 Console.WriteLine(result.GetProperty("eTag").ToString());
+Console.WriteLine(result.GetProperty("lastModified").ToString());
+Console.WriteLine(result.GetProperty("creationTime").ToString());
 Console.WriteLine(result.GetProperty("state").ToString());
+Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+Console.WriteLine(result.GetProperty("vmSize").ToString());
+Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
 ]]></code>
 This sample shows how to call GetPool and parse the result.
 <code><![CDATA[
@@ -2256,8 +2326,15 @@ Response response = client.GetPool("pool", null, DateTimeOffset.Parse("Fri, 17 F
 
 JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
 Console.WriteLine(result.GetProperty("id").ToString());
+Console.WriteLine(result.GetProperty("url").ToString());
 Console.WriteLine(result.GetProperty("eTag").ToString());
+Console.WriteLine(result.GetProperty("lastModified").ToString());
+Console.WriteLine(result.GetProperty("creationTime").ToString());
 Console.WriteLine(result.GetProperty("state").ToString());
+Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+Console.WriteLine(result.GetProperty("vmSize").ToString());
+Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
 ]]></code>
 This sample shows how to call GetPool and parse the result.
 <code><![CDATA[
@@ -2269,8 +2346,15 @@ Response response = client.GetPool("pool", null, DateTimeOffset.Parse("Fri, 17 F
 
 JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
 Console.WriteLine(result.GetProperty("id").ToString());
+Console.WriteLine(result.GetProperty("url").ToString());
 Console.WriteLine(result.GetProperty("eTag").ToString());
+Console.WriteLine(result.GetProperty("lastModified").ToString());
+Console.WriteLine(result.GetProperty("creationTime").ToString());
 Console.WriteLine(result.GetProperty("state").ToString());
+Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+Console.WriteLine(result.GetProperty("vmSize").ToString());
+Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
 ]]></code>
 This sample shows how to call GetPool and parse the result.
 <code><![CDATA[
@@ -2282,8 +2366,15 @@ Response response = client.GetPool("pool", null, DateTimeOffset.Parse("Fri, 17 F
 
 JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
 Console.WriteLine(result.GetProperty("id").ToString());
+Console.WriteLine(result.GetProperty("url").ToString());
 Console.WriteLine(result.GetProperty("eTag").ToString());
+Console.WriteLine(result.GetProperty("lastModified").ToString());
+Console.WriteLine(result.GetProperty("creationTime").ToString());
 Console.WriteLine(result.GetProperty("state").ToString());
+Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+Console.WriteLine(result.GetProperty("vmSize").ToString());
+Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
 ]]></code>
 This sample shows how to call GetPool and parse the result.
 <code><![CDATA[
@@ -2295,8 +2386,15 @@ Response response = client.GetPool("pool", null, DateTimeOffset.Parse("Fri, 17 F
 
 JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
 Console.WriteLine(result.GetProperty("id").ToString());
+Console.WriteLine(result.GetProperty("url").ToString());
 Console.WriteLine(result.GetProperty("eTag").ToString());
+Console.WriteLine(result.GetProperty("lastModified").ToString());
+Console.WriteLine(result.GetProperty("creationTime").ToString());
 Console.WriteLine(result.GetProperty("state").ToString());
+Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+Console.WriteLine(result.GetProperty("vmSize").ToString());
+Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
 ]]></code>
 This sample shows how to call GetPool and parse the result.
 <code><![CDATA[
@@ -2308,8 +2406,15 @@ Response response = client.GetPool("mypool001", null, DateTimeOffset.Parse("Wed,
 
 JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
 Console.WriteLine(result.GetProperty("id").ToString());
+Console.WriteLine(result.GetProperty("url").ToString());
 Console.WriteLine(result.GetProperty("eTag").ToString());
+Console.WriteLine(result.GetProperty("lastModified").ToString());
+Console.WriteLine(result.GetProperty("creationTime").ToString());
 Console.WriteLine(result.GetProperty("state").ToString());
+Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+Console.WriteLine(result.GetProperty("vmSize").ToString());
+Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
 ]]></code>
 This sample shows how to call GetPool and parse the result.
 <code><![CDATA[
@@ -2321,8 +2426,15 @@ Response response = client.GetPool("pool", null, DateTimeOffset.Parse("Fri, 17 F
 
 JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
 Console.WriteLine(result.GetProperty("id").ToString());
+Console.WriteLine(result.GetProperty("url").ToString());
 Console.WriteLine(result.GetProperty("eTag").ToString());
+Console.WriteLine(result.GetProperty("lastModified").ToString());
+Console.WriteLine(result.GetProperty("creationTime").ToString());
 Console.WriteLine(result.GetProperty("state").ToString());
+Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+Console.WriteLine(result.GetProperty("vmSize").ToString());
+Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
 ]]></code>
 This sample shows how to call GetPool and parse the result.
 <code><![CDATA[
@@ -2334,8 +2446,15 @@ Response response = client.GetPool("mypool001", null, DateTimeOffset.Parse("Wed,
 
 JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
 Console.WriteLine(result.GetProperty("id").ToString());
+Console.WriteLine(result.GetProperty("url").ToString());
 Console.WriteLine(result.GetProperty("eTag").ToString());
+Console.WriteLine(result.GetProperty("lastModified").ToString());
+Console.WriteLine(result.GetProperty("creationTime").ToString());
 Console.WriteLine(result.GetProperty("state").ToString());
+Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+Console.WriteLine(result.GetProperty("vmSize").ToString());
+Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
 ]]></code>
 This sample shows how to call GetPool and parse the result.
 <code><![CDATA[
@@ -2347,8 +2466,15 @@ Response response = client.GetPool("pool", null, DateTimeOffset.Parse("Thu, 11 M
 
 JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
 Console.WriteLine(result.GetProperty("id").ToString());
+Console.WriteLine(result.GetProperty("url").ToString());
 Console.WriteLine(result.GetProperty("eTag").ToString());
+Console.WriteLine(result.GetProperty("lastModified").ToString());
+Console.WriteLine(result.GetProperty("creationTime").ToString());
 Console.WriteLine(result.GetProperty("state").ToString());
+Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+Console.WriteLine(result.GetProperty("vmSize").ToString());
+Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
 ]]></code></example>
     </member>
     <member name="UpdatePoolAsync(string,RequestContent,TimeSpan?,DateTimeOffset?,RequestConditions,RequestContext)">
@@ -2735,8 +2861,12 @@ Response response = await client.GetJobAsync("jobId", null, DateTimeOffset.Parse
 
 JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
 Console.WriteLine(result.GetProperty("id").ToString());
+Console.WriteLine(result.GetProperty("url").ToString());
 Console.WriteLine(result.GetProperty("eTag").ToString());
+Console.WriteLine(result.GetProperty("lastModified").ToString());
+Console.WriteLine(result.GetProperty("creationTime").ToString());
 Console.WriteLine(result.GetProperty("state").ToString());
+Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
 Console.WriteLine(result.GetProperty("poolInfo").ToString());
 ]]></code></example>
     </member>
@@ -2752,8 +2882,12 @@ Response response = client.GetJob("jobId", null, DateTimeOffset.Parse("Fri, 17 F
 
 JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
 Console.WriteLine(result.GetProperty("id").ToString());
+Console.WriteLine(result.GetProperty("url").ToString());
 Console.WriteLine(result.GetProperty("eTag").ToString());
+Console.WriteLine(result.GetProperty("lastModified").ToString());
+Console.WriteLine(result.GetProperty("creationTime").ToString());
 Console.WriteLine(result.GetProperty("state").ToString());
+Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
 Console.WriteLine(result.GetProperty("poolInfo").ToString());
 ]]></code></example>
     </member>
@@ -3603,9 +3737,14 @@ Response response = await client.GetJobScheduleAsync("jobScheduleId", null, Date
 
 JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
 Console.WriteLine(result.GetProperty("id").ToString());
+Console.WriteLine(result.GetProperty("url").ToString());
 Console.WriteLine(result.GetProperty("eTag").ToString());
+Console.WriteLine(result.GetProperty("lastModified").ToString());
+Console.WriteLine(result.GetProperty("creationTime").ToString());
 Console.WriteLine(result.GetProperty("state").ToString());
+Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
 Console.WriteLine(result.GetProperty("jobSpecification").GetProperty("poolInfo").ToString());
+Console.WriteLine(result.GetProperty("executionInfo").ToString());
 ]]></code></example>
     </member>
     <member name="GetJobSchedule(string,TimeSpan?,DateTimeOffset?,IEnumerable{string},IEnumerable{string},RequestConditions,RequestContext)">
@@ -3620,9 +3759,14 @@ Response response = client.GetJobSchedule("jobScheduleId", null, DateTimeOffset.
 
 JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
 Console.WriteLine(result.GetProperty("id").ToString());
+Console.WriteLine(result.GetProperty("url").ToString());
 Console.WriteLine(result.GetProperty("eTag").ToString());
+Console.WriteLine(result.GetProperty("lastModified").ToString());
+Console.WriteLine(result.GetProperty("creationTime").ToString());
 Console.WriteLine(result.GetProperty("state").ToString());
+Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
 Console.WriteLine(result.GetProperty("jobSpecification").GetProperty("poolInfo").ToString());
+Console.WriteLine(result.GetProperty("executionInfo").ToString());
 ]]></code></example>
     </member>
     <member name="UpdateJobScheduleAsync(string,RequestContent,TimeSpan?,DateTimeOffset?,RequestConditions,RequestContext)">
@@ -5511,8 +5655,13 @@ Response response = await client.GetTaskAsync("jobId", "taskId", null, DateTimeO
 
 JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
 Console.WriteLine(result.GetProperty("id").ToString());
+Console.WriteLine(result.GetProperty("url").ToString());
 Console.WriteLine(result.GetProperty("eTag").ToString());
+Console.WriteLine(result.GetProperty("lastModified").ToString());
+Console.WriteLine(result.GetProperty("creationTime").ToString());
 Console.WriteLine(result.GetProperty("state").ToString());
+Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+Console.WriteLine(result.GetProperty("commandLine").ToString());
 ]]></code></example>
     </member>
     <member name="GetTask(string,string,TimeSpan?,DateTimeOffset?,IEnumerable{string},IEnumerable{string},RequestConditions,RequestContext)">
@@ -5527,8 +5676,13 @@ Response response = client.GetTask("jobId", "taskId", null, DateTimeOffset.Parse
 
 JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
 Console.WriteLine(result.GetProperty("id").ToString());
+Console.WriteLine(result.GetProperty("url").ToString());
 Console.WriteLine(result.GetProperty("eTag").ToString());
+Console.WriteLine(result.GetProperty("lastModified").ToString());
+Console.WriteLine(result.GetProperty("creationTime").ToString());
 Console.WriteLine(result.GetProperty("state").ToString());
+Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+Console.WriteLine(result.GetProperty("commandLine").ToString());
 ]]></code></example>
     </member>
     <member name="ReplaceTaskAsync(string,string,BatchTask,TimeSpan?,DateTimeOffset?,RequestConditions,CancellationToken)">
@@ -5961,7 +6115,19 @@ Response response = await client.GetNodeAsync("poolId", "tvm-1695681911_2-201611
 
 JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
 Console.WriteLine(result.GetProperty("id").ToString());
+Console.WriteLine(result.GetProperty("url").ToString());
 Console.WriteLine(result.GetProperty("state").ToString());
+Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+Console.WriteLine(result.GetProperty("lastBootTime").ToString());
+Console.WriteLine(result.GetProperty("allocationTime").ToString());
+Console.WriteLine(result.GetProperty("ipAddress").ToString());
+Console.WriteLine(result.GetProperty("ipv6Address").ToString());
+Console.WriteLine(result.GetProperty("affinityId").ToString());
+Console.WriteLine(result.GetProperty("vmSize").ToString());
+Console.WriteLine(result.GetProperty("totalTasksRun").ToString());
+Console.WriteLine(result.GetProperty("nodeAgentInfo").GetProperty("version").ToString());
+Console.WriteLine(result.GetProperty("nodeAgentInfo").GetProperty("lastUpdateTime").ToString());
+Console.WriteLine(result.GetProperty("virtualMachineInfo").ToString());
 ]]></code>
 This sample shows how to call GetNodeAsync and parse the result.
 <code><![CDATA[
@@ -5973,7 +6139,19 @@ Response response = await client.GetNodeAsync("dualstackpool", "tvmps_5d8adec899
 
 JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
 Console.WriteLine(result.GetProperty("id").ToString());
+Console.WriteLine(result.GetProperty("url").ToString());
 Console.WriteLine(result.GetProperty("state").ToString());
+Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+Console.WriteLine(result.GetProperty("lastBootTime").ToString());
+Console.WriteLine(result.GetProperty("allocationTime").ToString());
+Console.WriteLine(result.GetProperty("ipAddress").ToString());
+Console.WriteLine(result.GetProperty("ipv6Address").ToString());
+Console.WriteLine(result.GetProperty("affinityId").ToString());
+Console.WriteLine(result.GetProperty("vmSize").ToString());
+Console.WriteLine(result.GetProperty("totalTasksRun").ToString());
+Console.WriteLine(result.GetProperty("nodeAgentInfo").GetProperty("version").ToString());
+Console.WriteLine(result.GetProperty("nodeAgentInfo").GetProperty("lastUpdateTime").ToString());
+Console.WriteLine(result.GetProperty("virtualMachineInfo").ToString());
 ]]></code></example>
     </member>
     <member name="GetNode(string,string,TimeSpan?,DateTimeOffset?,IEnumerable{string},RequestContext)">
@@ -5988,7 +6166,19 @@ Response response = client.GetNode("poolId", "tvm-1695681911_2-20161122t193202z"
 
 JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
 Console.WriteLine(result.GetProperty("id").ToString());
+Console.WriteLine(result.GetProperty("url").ToString());
 Console.WriteLine(result.GetProperty("state").ToString());
+Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+Console.WriteLine(result.GetProperty("lastBootTime").ToString());
+Console.WriteLine(result.GetProperty("allocationTime").ToString());
+Console.WriteLine(result.GetProperty("ipAddress").ToString());
+Console.WriteLine(result.GetProperty("ipv6Address").ToString());
+Console.WriteLine(result.GetProperty("affinityId").ToString());
+Console.WriteLine(result.GetProperty("vmSize").ToString());
+Console.WriteLine(result.GetProperty("totalTasksRun").ToString());
+Console.WriteLine(result.GetProperty("nodeAgentInfo").GetProperty("version").ToString());
+Console.WriteLine(result.GetProperty("nodeAgentInfo").GetProperty("lastUpdateTime").ToString());
+Console.WriteLine(result.GetProperty("virtualMachineInfo").ToString());
 ]]></code>
 This sample shows how to call GetNode and parse the result.
 <code><![CDATA[
@@ -6000,7 +6190,19 @@ Response response = client.GetNode("dualstackpool", "tvmps_5d8adec89961dcc011329
 
 JsonElement result = JsonDocument.Parse(response.ContentStream).RootElement;
 Console.WriteLine(result.GetProperty("id").ToString());
+Console.WriteLine(result.GetProperty("url").ToString());
 Console.WriteLine(result.GetProperty("state").ToString());
+Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+Console.WriteLine(result.GetProperty("lastBootTime").ToString());
+Console.WriteLine(result.GetProperty("allocationTime").ToString());
+Console.WriteLine(result.GetProperty("ipAddress").ToString());
+Console.WriteLine(result.GetProperty("ipv6Address").ToString());
+Console.WriteLine(result.GetProperty("affinityId").ToString());
+Console.WriteLine(result.GetProperty("vmSize").ToString());
+Console.WriteLine(result.GetProperty("totalTasksRun").ToString());
+Console.WriteLine(result.GetProperty("nodeAgentInfo").GetProperty("version").ToString());
+Console.WriteLine(result.GetProperty("nodeAgentInfo").GetProperty("lastUpdateTime").ToString());
+Console.WriteLine(result.GetProperty("virtualMachineInfo").ToString());
 ]]></code></example>
     </member>
     <member name="DisableNodeSchedulingAsync(string,string,BatchNodeDisableSchedulingOptions,TimeSpan?,DateTimeOffset?,CancellationToken)">
@@ -6523,8 +6725,15 @@ await foreach (BinaryData item in client.GetPoolsAsync(null, DateTimeOffset.Pars
 {
     JsonElement result = JsonDocument.Parse(item.ToStream()).RootElement;
     Console.WriteLine(result.GetProperty("id").ToString());
+    Console.WriteLine(result.GetProperty("url").ToString());
     Console.WriteLine(result.GetProperty("eTag").ToString());
+    Console.WriteLine(result.GetProperty("lastModified").ToString());
+    Console.WriteLine(result.GetProperty("creationTime").ToString());
     Console.WriteLine(result.GetProperty("state").ToString());
+    Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+    Console.WriteLine(result.GetProperty("vmSize").ToString());
+    Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+    Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
 }
 ]]></code></example>
     </member>
@@ -6540,8 +6749,15 @@ foreach (BinaryData item in client.GetPools(null, DateTimeOffset.Parse("Fri, 17 
 {
     JsonElement result = JsonDocument.Parse(item.ToStream()).RootElement;
     Console.WriteLine(result.GetProperty("id").ToString());
+    Console.WriteLine(result.GetProperty("url").ToString());
     Console.WriteLine(result.GetProperty("eTag").ToString());
+    Console.WriteLine(result.GetProperty("lastModified").ToString());
+    Console.WriteLine(result.GetProperty("creationTime").ToString());
     Console.WriteLine(result.GetProperty("state").ToString());
+    Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+    Console.WriteLine(result.GetProperty("vmSize").ToString());
+    Console.WriteLine(result.GetProperty("currentDedicatedNodes").ToString());
+    Console.WriteLine(result.GetProperty("currentLowPriorityNodes").ToString());
 }
 ]]></code></example>
     </member>
@@ -6701,8 +6917,12 @@ await foreach (BinaryData item in client.GetJobsAsync(null, DateTimeOffset.Parse
 {
     JsonElement result = JsonDocument.Parse(item.ToStream()).RootElement;
     Console.WriteLine(result.GetProperty("id").ToString());
+    Console.WriteLine(result.GetProperty("url").ToString());
     Console.WriteLine(result.GetProperty("eTag").ToString());
+    Console.WriteLine(result.GetProperty("lastModified").ToString());
+    Console.WriteLine(result.GetProperty("creationTime").ToString());
     Console.WriteLine(result.GetProperty("state").ToString());
+    Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
     Console.WriteLine(result.GetProperty("poolInfo").ToString());
 }
 ]]></code></example>
@@ -6719,8 +6939,12 @@ foreach (BinaryData item in client.GetJobs(null, DateTimeOffset.Parse("Fri, 17 F
 {
     JsonElement result = JsonDocument.Parse(item.ToStream()).RootElement;
     Console.WriteLine(result.GetProperty("id").ToString());
+    Console.WriteLine(result.GetProperty("url").ToString());
     Console.WriteLine(result.GetProperty("eTag").ToString());
+    Console.WriteLine(result.GetProperty("lastModified").ToString());
+    Console.WriteLine(result.GetProperty("creationTime").ToString());
     Console.WriteLine(result.GetProperty("state").ToString());
+    Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
     Console.WriteLine(result.GetProperty("poolInfo").ToString());
 }
 ]]></code></example>
@@ -6763,8 +6987,12 @@ await foreach (BinaryData item in client.GetJobsFromSchedulesAsync("jobScheduleI
 {
     JsonElement result = JsonDocument.Parse(item.ToStream()).RootElement;
     Console.WriteLine(result.GetProperty("id").ToString());
+    Console.WriteLine(result.GetProperty("url").ToString());
     Console.WriteLine(result.GetProperty("eTag").ToString());
+    Console.WriteLine(result.GetProperty("lastModified").ToString());
+    Console.WriteLine(result.GetProperty("creationTime").ToString());
     Console.WriteLine(result.GetProperty("state").ToString());
+    Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
     Console.WriteLine(result.GetProperty("poolInfo").ToString());
 }
 ]]></code></example>
@@ -6781,8 +7009,12 @@ foreach (BinaryData item in client.GetJobsFromSchedules("jobScheduleId", null, D
 {
     JsonElement result = JsonDocument.Parse(item.ToStream()).RootElement;
     Console.WriteLine(result.GetProperty("id").ToString());
+    Console.WriteLine(result.GetProperty("url").ToString());
     Console.WriteLine(result.GetProperty("eTag").ToString());
+    Console.WriteLine(result.GetProperty("lastModified").ToString());
+    Console.WriteLine(result.GetProperty("creationTime").ToString());
     Console.WriteLine(result.GetProperty("state").ToString());
+    Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
     Console.WriteLine(result.GetProperty("poolInfo").ToString());
 }
 ]]></code></example>
@@ -6881,9 +7113,14 @@ await foreach (BinaryData item in client.GetJobSchedulesAsync(null, DateTimeOffs
 {
     JsonElement result = JsonDocument.Parse(item.ToStream()).RootElement;
     Console.WriteLine(result.GetProperty("id").ToString());
+    Console.WriteLine(result.GetProperty("url").ToString());
     Console.WriteLine(result.GetProperty("eTag").ToString());
+    Console.WriteLine(result.GetProperty("lastModified").ToString());
+    Console.WriteLine(result.GetProperty("creationTime").ToString());
     Console.WriteLine(result.GetProperty("state").ToString());
+    Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
     Console.WriteLine(result.GetProperty("jobSpecification").GetProperty("poolInfo").ToString());
+    Console.WriteLine(result.GetProperty("executionInfo").ToString());
 }
 ]]></code></example>
     </member>
@@ -6899,9 +7136,14 @@ foreach (BinaryData item in client.GetJobSchedules(null, DateTimeOffset.Parse("F
 {
     JsonElement result = JsonDocument.Parse(item.ToStream()).RootElement;
     Console.WriteLine(result.GetProperty("id").ToString());
+    Console.WriteLine(result.GetProperty("url").ToString());
     Console.WriteLine(result.GetProperty("eTag").ToString());
+    Console.WriteLine(result.GetProperty("lastModified").ToString());
+    Console.WriteLine(result.GetProperty("creationTime").ToString());
     Console.WriteLine(result.GetProperty("state").ToString());
+    Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
     Console.WriteLine(result.GetProperty("jobSpecification").GetProperty("poolInfo").ToString());
+    Console.WriteLine(result.GetProperty("executionInfo").ToString());
 }
 ]]></code></example>
     </member>
@@ -6943,8 +7185,13 @@ await foreach (BinaryData item in client.GetTasksAsync("jobId", null, DateTimeOf
 {
     JsonElement result = JsonDocument.Parse(item.ToStream()).RootElement;
     Console.WriteLine(result.GetProperty("id").ToString());
+    Console.WriteLine(result.GetProperty("url").ToString());
     Console.WriteLine(result.GetProperty("eTag").ToString());
+    Console.WriteLine(result.GetProperty("lastModified").ToString());
+    Console.WriteLine(result.GetProperty("creationTime").ToString());
     Console.WriteLine(result.GetProperty("state").ToString());
+    Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+    Console.WriteLine(result.GetProperty("commandLine").ToString());
 }
 ]]></code></example>
     </member>
@@ -6960,8 +7207,13 @@ foreach (BinaryData item in client.GetTasks("jobId", null, DateTimeOffset.Parse(
 {
     JsonElement result = JsonDocument.Parse(item.ToStream()).RootElement;
     Console.WriteLine(result.GetProperty("id").ToString());
+    Console.WriteLine(result.GetProperty("url").ToString());
     Console.WriteLine(result.GetProperty("eTag").ToString());
+    Console.WriteLine(result.GetProperty("lastModified").ToString());
+    Console.WriteLine(result.GetProperty("creationTime").ToString());
     Console.WriteLine(result.GetProperty("state").ToString());
+    Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+    Console.WriteLine(result.GetProperty("commandLine").ToString());
 }
 ]]></code></example>
     </member>
@@ -7115,7 +7367,19 @@ await foreach (BinaryData item in client.GetNodesAsync("poolId", null, DateTimeO
 {
     JsonElement result = JsonDocument.Parse(item.ToStream()).RootElement;
     Console.WriteLine(result.GetProperty("id").ToString());
+    Console.WriteLine(result.GetProperty("url").ToString());
     Console.WriteLine(result.GetProperty("state").ToString());
+    Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+    Console.WriteLine(result.GetProperty("lastBootTime").ToString());
+    Console.WriteLine(result.GetProperty("allocationTime").ToString());
+    Console.WriteLine(result.GetProperty("ipAddress").ToString());
+    Console.WriteLine(result.GetProperty("ipv6Address").ToString());
+    Console.WriteLine(result.GetProperty("affinityId").ToString());
+    Console.WriteLine(result.GetProperty("vmSize").ToString());
+    Console.WriteLine(result.GetProperty("totalTasksRun").ToString());
+    Console.WriteLine(result.GetProperty("nodeAgentInfo").GetProperty("version").ToString());
+    Console.WriteLine(result.GetProperty("nodeAgentInfo").GetProperty("lastUpdateTime").ToString());
+    Console.WriteLine(result.GetProperty("virtualMachineInfo").ToString());
 }
 ]]></code></example>
     </member>
@@ -7131,7 +7395,19 @@ foreach (BinaryData item in client.GetNodes("poolId", null, DateTimeOffset.Parse
 {
     JsonElement result = JsonDocument.Parse(item.ToStream()).RootElement;
     Console.WriteLine(result.GetProperty("id").ToString());
+    Console.WriteLine(result.GetProperty("url").ToString());
     Console.WriteLine(result.GetProperty("state").ToString());
+    Console.WriteLine(result.GetProperty("stateTransitionTime").ToString());
+    Console.WriteLine(result.GetProperty("lastBootTime").ToString());
+    Console.WriteLine(result.GetProperty("allocationTime").ToString());
+    Console.WriteLine(result.GetProperty("ipAddress").ToString());
+    Console.WriteLine(result.GetProperty("ipv6Address").ToString());
+    Console.WriteLine(result.GetProperty("affinityId").ToString());
+    Console.WriteLine(result.GetProperty("vmSize").ToString());
+    Console.WriteLine(result.GetProperty("totalTasksRun").ToString());
+    Console.WriteLine(result.GetProperty("nodeAgentInfo").GetProperty("version").ToString());
+    Console.WriteLine(result.GetProperty("nodeAgentInfo").GetProperty("lastUpdateTime").ToString());
+    Console.WriteLine(result.GetProperty("virtualMachineInfo").ToString());
 }
 ]]></code></example>
     </member>

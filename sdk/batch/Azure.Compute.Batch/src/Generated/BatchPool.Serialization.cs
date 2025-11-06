@@ -44,7 +44,7 @@ namespace Azure.Compute.Batch
                 writer.WritePropertyName("displayName"u8);
                 writer.WriteStringValue(DisplayName);
             }
-            if (options.Format != "W" && Optional.IsDefined(Uri))
+            if (options.Format != "W")
             {
                 writer.WritePropertyName("url"u8);
                 writer.WriteStringValue(Uri.AbsoluteUri);
@@ -54,25 +54,25 @@ namespace Azure.Compute.Batch
                 writer.WritePropertyName("eTag"u8);
                 writer.WriteStringValue(ETag.ToString());
             }
-            if (options.Format != "W" && Optional.IsDefined(LastModified))
+            if (options.Format != "W")
             {
                 writer.WritePropertyName("lastModified"u8);
-                writer.WriteStringValue(LastModified.Value, "O");
+                writer.WriteStringValue(LastModified, "O");
             }
-            if (options.Format != "W" && Optional.IsDefined(CreationTime))
+            if (options.Format != "W")
             {
                 writer.WritePropertyName("creationTime"u8);
-                writer.WriteStringValue(CreationTime.Value, "O");
+                writer.WriteStringValue(CreationTime, "O");
             }
             if (options.Format != "W")
             {
                 writer.WritePropertyName("state"u8);
                 writer.WriteStringValue(State.ToString());
             }
-            if (options.Format != "W" && Optional.IsDefined(StateTransitionTime))
+            if (options.Format != "W")
             {
                 writer.WritePropertyName("stateTransitionTime"u8);
-                writer.WriteStringValue(StateTransitionTime.Value, "O");
+                writer.WriteStringValue(StateTransitionTime, "O");
             }
             if (options.Format != "W" && Optional.IsDefined(AllocationState))
             {
@@ -84,7 +84,7 @@ namespace Azure.Compute.Batch
                 writer.WritePropertyName("allocationStateTransitionTime"u8);
                 writer.WriteStringValue(AllocationStateTransitionTime.Value, "O");
             }
-            if (options.Format != "W" && Optional.IsDefined(VmSize))
+            if (options.Format != "W")
             {
                 writer.WritePropertyName("vmSize"u8);
                 writer.WriteStringValue(VmSize);
@@ -109,15 +109,15 @@ namespace Azure.Compute.Batch
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && Optional.IsDefined(CurrentDedicatedNodes))
+            if (options.Format != "W")
             {
                 writer.WritePropertyName("currentDedicatedNodes"u8);
-                writer.WriteNumberValue(CurrentDedicatedNodes.Value);
+                writer.WriteNumberValue(CurrentDedicatedNodes);
             }
-            if (options.Format != "W" && Optional.IsDefined(CurrentLowPriorityNodes))
+            if (options.Format != "W")
             {
                 writer.WritePropertyName("currentLowPriorityNodes"u8);
-                writer.WriteNumberValue(CurrentLowPriorityNodes.Value);
+                writer.WriteNumberValue(CurrentLowPriorityNodes);
             }
             if (options.Format != "W" && Optional.IsDefined(TargetDedicatedNodes))
             {
@@ -270,18 +270,18 @@ namespace Azure.Compute.Batch
             string displayName = default;
             Uri url = default;
             ETag eTag = default;
-            DateTimeOffset? lastModified = default;
-            DateTimeOffset? creationTime = default;
+            DateTimeOffset lastModified = default;
+            DateTimeOffset creationTime = default;
             BatchPoolState state = default;
-            DateTimeOffset? stateTransitionTime = default;
+            DateTimeOffset stateTransitionTime = default;
             AllocationState? allocationState = default;
             DateTimeOffset? allocationStateTransitionTime = default;
             string vmSize = default;
             VirtualMachineConfiguration virtualMachineConfiguration = default;
             TimeSpan? resizeTimeout = default;
             IReadOnlyList<ResizeError> resizeErrors = default;
-            int? currentDedicatedNodes = default;
-            int? currentLowPriorityNodes = default;
+            int currentDedicatedNodes = default;
+            int currentLowPriorityNodes = default;
             int? targetDedicatedNodes = default;
             int? targetLowPriorityNodes = default;
             bool? enableAutoScale = default;
@@ -316,10 +316,6 @@ namespace Azure.Compute.Batch
                 }
                 if (property.NameEquals("url"u8))
                 {
-                    if (property.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
                     url = new Uri(property.Value.GetString());
                     continue;
                 }
@@ -330,19 +326,11 @@ namespace Azure.Compute.Batch
                 }
                 if (property.NameEquals("lastModified"u8))
                 {
-                    if (property.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
                     lastModified = property.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (property.NameEquals("creationTime"u8))
                 {
-                    if (property.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
                     creationTime = property.Value.GetDateTimeOffset("O");
                     continue;
                 }
@@ -353,10 +341,6 @@ namespace Azure.Compute.Batch
                 }
                 if (property.NameEquals("stateTransitionTime"u8))
                 {
-                    if (property.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
                     stateTransitionTime = property.Value.GetDateTimeOffset("O");
                     continue;
                 }
@@ -417,19 +401,11 @@ namespace Azure.Compute.Batch
                 }
                 if (property.NameEquals("currentDedicatedNodes"u8))
                 {
-                    if (property.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
                     currentDedicatedNodes = property.Value.GetInt32();
                     continue;
                 }
                 if (property.NameEquals("currentLowPriorityNodes"u8))
                 {
-                    if (property.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
                     currentLowPriorityNodes = property.Value.GetInt32();
                     continue;
                 }
