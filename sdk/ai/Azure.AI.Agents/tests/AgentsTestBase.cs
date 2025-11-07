@@ -12,11 +12,14 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 using Azure.AI.Projects;
+using Azure.AI.Projects.OpenAI;
 using Azure.Identity;
 using Microsoft.ClientModel.TestFramework;
+using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Primitives;
 using NUnit.Framework;
 using OpenAI;
+using OpenAI.Conversations;
 using OpenAI.Responses;
 using OpenAI.VectorStores;
 
@@ -125,7 +128,7 @@ public class AgentsTestBase : RecordedTestBase<AIAgentsTestEnvironment>
     protected const string STREAMING_CONSTRAINT = "The test framework does not support iteration of stream in Sync mode.";
     private readonly List<string> _conversationIDs = [];
     private readonly List<string> _memoryStoreIDs = [];
-    private ConversationClient _conversations = null;
+    private ProjectOpenAIConversationClient _conversations = null;
     private MemoryStoreClient _stores = null;
 
     private static RecordedTestMode? GetRecordedTestMode() => Environment.GetEnvironmentVariable("AZURE_TEST_MODE") switch
@@ -199,10 +202,9 @@ public class AgentsTestBase : RecordedTestBase<AIAgentsTestEnvironment>
         return response;
     }
 
-    protected async Task<AgentConversation> CreateConversation(AgentsClient client, AgentConversationCreationOptions opts=null)
+    protected async Task<AgentConversation> CreateConversation(AgentsClient client, AgentConversationCreationOptions options = null)
     {
-        _conversations ??= client.GetConversationClient();
-        AgentConversation conversation = await _conversations.CreateConversationAsync(options: opts);
+        AgentConversation conversation = await client.OpenAI.Conversations.CreateAgentConversationAsync(options).ConfigureAwait(false);
         _conversationIDs.Add(conversation.Id);
         return conversation;
     }

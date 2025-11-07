@@ -10,15 +10,25 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using System.Text.Json.Nodes;
+using Azure.AI.Agents;
 using OpenAI.Responses;
 
 #pragma warning disable OPENAI001
 #pragma warning disable SCME0001
 
-namespace Azure.AI.Agents;
+namespace Azure.AI.Projects.OpenAI;
 
 public static partial class ResponseCreationOptionsExtensions
 {
+    extension(ResponseCreationOptions options)
+    {
+        public string Model
+        {
+            get => options.Model;
+            set => options.Patch.Set("$.model"u8, value);
+        }
+    }
+
     /// <summary>
     /// Adds a provided reference to an Azure Agent to the request options for an OpenAI Responses API call.
     /// </summary>

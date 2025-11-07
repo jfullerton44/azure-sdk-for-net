@@ -7,6 +7,7 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
+using Azure.AI.Projects.OpenAI;
 using OpenAI;
 
 namespace Azure.AI.Agents;
@@ -36,11 +37,12 @@ namespace Azure.AI.Agents;
 [CodeGenType("Agents")]
 public partial class AgentsClient
 {
-    private OpenAIClient _cachedOpenAIClient;
-    private ConversationClient _cachedConversations;
+    private ProjectOpenAIClient _cachedOpenAIClient;
     private MemoryStoreClient _cachedMemoryStores;
     private readonly TelemetryDetails _telemetryDetails;
     private readonly AuthenticationTokenProvider _tokenProvider;
+
+    public ProjectOpenAIClient OpenAI => GetOpenAIClient();
 
     /// <summary> Initializes a new instance of AgentsClient. </summary>
     /// <param name="endpoint"> Service endpoint. </param>
@@ -487,193 +489,9 @@ public partial class AgentsClient
             cancellationToken.ToRequestOptions());
     }
 
-    /// <summary> List container operations for an agent. </summary>
-    /// <param name="agentName"> The name of the agent. </param>
-    /// <param name="limit">
-    /// A limit on the number of objects to be returned. Limit can range between 1 and 100, and the
-    /// default is 20.
-    /// </param>
-    /// <param name="order">
-    /// Sort order by the `created_at` timestamp of the objects. `asc` for ascending order and`desc`
-    /// for descending order.
-    /// </param>
-    /// <param name="after">
-    /// A cursor for use in pagination. `after` is an object ID that defines your place in the list.
-    /// For instance, if you make a list request and receive 100 objects, ending with obj_foo, your
-    /// subsequent call can include after=obj_foo in order to fetch the next page of the list.
-    /// </param>
-    /// <param name="before">
-    /// A cursor for use in pagination. `before` is an object ID that defines your place in the list.
-    /// For instance, if you make a list request and receive 100 objects, ending with obj_foo, your
-    /// subsequent call can include before=obj_foo in order to fetch the previous page of the list.
-    /// </param>
-    /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
-    /// <exception cref="ArgumentNullException"> <paramref name="agentName"/> is null. </exception>
-    /// <exception cref="ArgumentException"> <paramref name="agentName"/> is an empty string, and was expected to be non-empty. </exception>
-    /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
-    public virtual CollectionResult<AgentContainerOperation> GetAgentContainerOperations(string agentName, int? limit = default, AgentsListOrder? order = default, string after = default, string before = default, CancellationToken cancellationToken = default)
+    public virtual ProjectOpenAIClient GetOpenAIClient(OpenAIClientOptions options = null)
     {
-        Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
-
-        return new InternalOpenAICollectionResultOfT<AgentContainerOperation>(
-            Pipeline,
-            messageGenerator: (localCollectionOptions, localRequestOptions)
-                => CreateGetAgentContainerOperationsRequest(
-                    localCollectionOptions.ParentResourceId,
-                    localCollectionOptions.Limit,
-                    localCollectionOptions.Order,
-                    localCollectionOptions.AfterId,
-                    localCollectionOptions.BeforeId,
-                    localRequestOptions),
-            dataItemDeserializer: AgentContainerOperation.DeserializeAgentContainerOperation,
-            new InternalOpenAICollectionResultOptions()
-            {
-                ParentResourceId = agentName,
-            },
-            cancellationToken.ToRequestOptions());
-    }
-
-    /// <summary> List container operations for an agent. </summary>
-    /// <param name="agentName"> The name of the agent. </param>
-    /// <param name="limit">
-    /// A limit on the number of objects to be returned. Limit can range between 1 and 100, and the
-    /// default is 20.
-    /// </param>
-    /// <param name="order">
-    /// Sort order by the `created_at` timestamp of the objects. `asc` for ascending order and`desc`
-    /// for descending order.
-    /// </param>
-    /// <param name="after">
-    /// A cursor for use in pagination. `after` is an object ID that defines your place in the list.
-    /// For instance, if you make a list request and receive 100 objects, ending with obj_foo, your
-    /// subsequent call can include after=obj_foo in order to fetch the next page of the list.
-    /// </param>
-    /// <param name="before">
-    /// A cursor for use in pagination. `before` is an object ID that defines your place in the list.
-    /// For instance, if you make a list request and receive 100 objects, ending with obj_foo, your
-    /// subsequent call can include before=obj_foo in order to fetch the previous page of the list.
-    /// </param>
-    /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
-    /// <exception cref="ArgumentNullException"> <paramref name="agentName"/> is null. </exception>
-    /// <exception cref="ArgumentException"> <paramref name="agentName"/> is an empty string, and was expected to be non-empty. </exception>
-    /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
-    public virtual AsyncCollectionResult<AgentContainerOperation> GetAgentContainerOperationsAsync(string agentName, int? limit = default, AgentsListOrder? order = default, string after = default, string before = default, CancellationToken cancellationToken = default)
-    {
-        Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
-
-        return new InternalOpenAIAsyncCollectionResultOfT<AgentContainerOperation>(
-            Pipeline,
-            messageGenerator: (localCollectionOptions, localRequestOptions)
-                => CreateGetAgentContainerOperationsRequest(
-                    localCollectionOptions.ParentResourceId,
-                    localCollectionOptions.Limit,
-                    localCollectionOptions.Order,
-                    localCollectionOptions.AfterId,
-                    localCollectionOptions.BeforeId,
-                    localRequestOptions),
-            dataItemDeserializer: AgentContainerOperation.DeserializeAgentContainerOperation,
-            new InternalOpenAICollectionResultOptions()
-            {
-                ParentResourceId = agentName,
-            },
-            cancellationToken.ToRequestOptions());
-    }
-
-    /// <summary> List container operations for a specific version of an agent. </summary>
-    /// <param name="agentName"> The name of the agent. </param>
-    /// <param name="agentVersion"> The version of the agent. </param>
-    /// <param name="limit">
-    /// A limit on the number of objects to be returned. Limit can range between 1 and 100, and the
-    /// default is 20.
-    /// </param>
-    /// <param name="order">
-    /// Sort order by the `created_at` timestamp of the objects. `asc` for ascending order and`desc`
-    /// for descending order.
-    /// </param>
-    /// <param name="after">
-    /// A cursor for use in pagination. `after` is an object ID that defines your place in the list.
-    /// For instance, if you make a list request and receive 100 objects, ending with obj_foo, your
-    /// subsequent call can include after=obj_foo in order to fetch the next page of the list.
-    /// </param>
-    /// <param name="before">
-    /// A cursor for use in pagination. `before` is an object ID that defines your place in the list.
-    /// For instance, if you make a list request and receive 100 objects, ending with obj_foo, your
-    /// subsequent call can include before=obj_foo in order to fetch the previous page of the list.
-    /// </param>
-    /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
-    /// <exception cref="ArgumentNullException"> <paramref name="agentName"/> or <paramref name="agentVersion"/> is null. </exception>
-    /// <exception cref="ArgumentException"> <paramref name="agentName"/> or <paramref name="agentVersion"/> is an empty string, and was expected to be non-empty. </exception>
-    /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
-    public virtual CollectionResult<AgentContainerOperation> GetAgentVersionContainerOperations(string agentName, string agentVersion, int? limit = default, AgentsListOrder? order = default, string after = default, string before = default, CancellationToken cancellationToken = default)
-    {
-        Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
-        Argument.AssertNotNullOrEmpty(agentVersion, nameof(agentVersion));
-
-        return new InternalOpenAICollectionResultOfT<AgentContainerOperation>(
-            Pipeline,
-            messageGenerator: (localCollectionOptions, localRequestOptions)
-                => CreateGetAgentVersionContainerOperationsRequest(
-                    localCollectionOptions.Filters[0],
-                    localCollectionOptions.Filters[1],
-                    localCollectionOptions.Limit,
-                    localCollectionOptions.Order,
-                    localCollectionOptions.AfterId,
-                    localCollectionOptions.BeforeId,
-                    localRequestOptions),
-            dataItemDeserializer: AgentContainerOperation.DeserializeAgentContainerOperation,
-            new InternalOpenAICollectionResultOptions(limit, order?.ToString(), after, before, filters: [agentName, agentVersion]),
-            cancellationToken.ToRequestOptions());
-    }
-
-    /// <summary> List container operations for a specific version of an agent. </summary>
-    /// <param name="agentName"> The name of the agent. </param>
-    /// <param name="agentVersion"> The version of the agent. </param>
-    /// <param name="limit">
-    /// A limit on the number of objects to be returned. Limit can range between 1 and 100, and the
-    /// default is 20.
-    /// </param>
-    /// <param name="order">
-    /// Sort order by the `created_at` timestamp of the objects. `asc` for ascending order and`desc`
-    /// for descending order.
-    /// </param>
-    /// <param name="after">
-    /// A cursor for use in pagination. `after` is an object ID that defines your place in the list.
-    /// For instance, if you make a list request and receive 100 objects, ending with obj_foo, your
-    /// subsequent call can include after=obj_foo in order to fetch the next page of the list.
-    /// </param>
-    /// <param name="before">
-    /// A cursor for use in pagination. `before` is an object ID that defines your place in the list.
-    /// For instance, if you make a list request and receive 100 objects, ending with obj_foo, your
-    /// subsequent call can include before=obj_foo in order to fetch the previous page of the list.
-    /// </param>
-    /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
-    /// <exception cref="ArgumentNullException"> <paramref name="agentName"/> or <paramref name="agentVersion"/> is null. </exception>
-    /// <exception cref="ArgumentException"> <paramref name="agentName"/> or <paramref name="agentVersion"/> is an empty string, and was expected to be non-empty. </exception>
-    /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
-    public virtual AsyncCollectionResult<AgentContainerOperation> GetAgentVersionContainerOperationsAsync(string agentName, string agentVersion, int? limit = default, AgentsListOrder? order = default, string after = default, string before = default, CancellationToken cancellationToken = default)
-    {
-        Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
-        Argument.AssertNotNullOrEmpty(agentVersion, nameof(agentVersion));
-
-        return new InternalOpenAIAsyncCollectionResultOfT<AgentContainerOperation>(
-            Pipeline,
-            messageGenerator: (localCollectionOptions, localRequestOptions)
-                => CreateGetAgentVersionContainerOperationsRequest(
-                    localCollectionOptions.Filters[0],
-                    localCollectionOptions.Filters[1],
-                    localCollectionOptions.Limit,
-                    localCollectionOptions.Order,
-                    localCollectionOptions.AfterId,
-                    localCollectionOptions.BeforeId,
-                    localRequestOptions),
-            dataItemDeserializer: AgentContainerOperation.DeserializeAgentContainerOperation,
-            new InternalOpenAICollectionResultOptions(limit, order?.ToString(), after, before, filters: [agentName, agentVersion]),
-            cancellationToken.ToRequestOptions());
-    }
-
-    public virtual OpenAIClient GetOpenAIClient(OpenAIClientOptions options = null)
-    {
-        OpenAIClient CreateClient()
+        ProjectOpenAIClient CreateClient()
         {
             string rawProjectEndpoint = _endpoint.AbsoluteUri;
             if (rawProjectEndpoint.Length > 0 && rawProjectEndpoint[rawProjectEndpoint.Length - 1] == '/')
@@ -694,19 +512,14 @@ public partial class AgentsClient
 
             if (_tokenProvider is not null)
             {
-                return new OpenAIClient(new BearerTokenPolicy(_tokenProvider, "https://ai.azure.com/.default"), clientOptions);
+                return new ProjectOpenAIClient(Pipeline, clientOptions);
+                // return new ProjectOpenAIClient(new BearerTokenPolicy(_tokenProvider, "https://ai.azure.com/.default"), clientOptions);
             }
             throw new NotImplementedException();
         }
         return Volatile.Read(ref _cachedOpenAIClient)
             ?? Interlocked.CompareExchange(ref _cachedOpenAIClient, CreateClient(), null)
                 ?? _cachedOpenAIClient;
-    }
-
-    /// <summary> Initializes a new instance of Conversations. </summary>
-    public virtual ConversationClient GetConversationClient()
-    {
-        return Volatile.Read(ref _cachedConversations) ?? Interlocked.CompareExchange(ref _cachedConversations, new ConversationClient(Pipeline, _endpoint, _apiVersion), null) ?? _cachedConversations;
     }
 
     /// <summary> Initializes a new instance of MemoryStores. </summary>

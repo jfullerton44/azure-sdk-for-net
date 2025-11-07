@@ -3,14 +3,14 @@
 #nullable disable
 
 using System;
-using System.ClientModel;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.AI.Agents;
 
-namespace Azure.AI.Agents
+namespace Azure.AI.Projects.OpenAI
 {
-    /// <summary> The AgentConversationUpdateOptions. </summary>
+    /// <summary> Update a conversation. </summary>
     public partial class AgentConversationUpdateOptions : IJsonModel<AgentConversationUpdateOptions>
     {
         /// <param name="writer"> The JSON writer. </param>
@@ -161,15 +161,5 @@ namespace Azure.AI.Agents
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AgentConversationUpdateOptions>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
-
-        /// <param name="agentConversationUpdateOptions"> The <see cref="AgentConversationUpdateOptions"/> to serialize into <see cref="BinaryContent"/>. </param>
-        public static implicit operator BinaryContent(AgentConversationUpdateOptions agentConversationUpdateOptions)
-        {
-            if (agentConversationUpdateOptions == null)
-            {
-                return null;
-            }
-            return BinaryContent.Create(agentConversationUpdateOptions, ModelSerializationExtensions.WireOptions);
-        }
     }
 }

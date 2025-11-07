@@ -33,9 +33,9 @@ namespace OpenAI
         }
 
         /// <summary> The x-coordinate. </summary>
-        public int X { get; set; }
+        public int X { get; }
 
         /// <summary> The y-coordinate. </summary>
-        public int Y { get; set; }
+        public int Y { get; }
     }
 }

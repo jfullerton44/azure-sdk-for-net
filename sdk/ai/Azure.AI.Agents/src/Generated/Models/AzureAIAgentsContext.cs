@@ -3,6 +3,7 @@
 #nullable disable
 
 using System.ClientModel.Primitives;
+using Azure.AI.Projects.OpenAI;
 using OpenAI;
 
 namespace Azure.AI.Agents
@@ -12,12 +13,8 @@ namespace Azure.AI.Agents
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
     [ModelReaderWriterBuildable(typeof(A2ATool))]
-    [ModelReaderWriterBuildable(typeof(AgentContainer))]
-    [ModelReaderWriterBuildable(typeof(AgentContainerOperation))]
-    [ModelReaderWriterBuildable(typeof(AgentContainerOperationError))]
     [ModelReaderWriterBuildable(typeof(AgentConversation))]
     [ModelReaderWriterBuildable(typeof(AgentConversationCreationOptions))]
-    [ModelReaderWriterBuildable(typeof(AgentConversationDeletionResult))]
     [ModelReaderWriterBuildable(typeof(AgentConversationUpdateOptions))]
     [ModelReaderWriterBuildable(typeof(AgentCreationOptions))]
     [ModelReaderWriterBuildable(typeof(AgentDefinition))]
@@ -56,8 +53,8 @@ namespace Azure.AI.Agents
     [ModelReaderWriterBuildable(typeof(CaptureStructuredOutputsTool))]
     [ModelReaderWriterBuildable(typeof(ChatSummaryMemoryItem))]
     [ModelReaderWriterBuildable(typeof(ContainerAppAgentDefinition))]
+    [ModelReaderWriterBuildable(typeof(ConversationList))]
     [ModelReaderWriterBuildable(typeof(CreateAgentFromManifestRequest1))]
-    [ModelReaderWriterBuildable(typeof(CreateConversationItemsRequest))]
     [ModelReaderWriterBuildable(typeof(CreatedBy))]
     [ModelReaderWriterBuildable(typeof(CreateMemoryStoreRequest))]
     [ModelReaderWriterBuildable(typeof(DeleteAgentVersionResponse))]
@@ -228,7 +225,6 @@ namespace Azure.AI.Agents
     [ModelReaderWriterBuildable(typeof(ResponseUsage))]
     [ModelReaderWriterBuildable(typeof(SharepointAgentTool))]
     [ModelReaderWriterBuildable(typeof(SharepointGroundingToolParameters))]
-    [ModelReaderWriterBuildable(typeof(StartAgentContainerRequest))]
     [ModelReaderWriterBuildable(typeof(StructuredInputDefinition))]
     [ModelReaderWriterBuildable(typeof(StructuredOutputDefinition))]
     [ModelReaderWriterBuildable(typeof(ToolArgumentBinding))]
@@ -254,10 +250,10 @@ namespace Azure.AI.Agents
     [ModelReaderWriterBuildable(typeof(UnknownToolChoiceObject))]
     [ModelReaderWriterBuildable(typeof(UnknownWebSearchAction))]
     [ModelReaderWriterBuildable(typeof(UnknownWorkflowActionOutputItemResource))]
-    [ModelReaderWriterBuildable(typeof(UpdateAgentContainerRequest))]
     [ModelReaderWriterBuildable(typeof(UpdateAgentFromManifestRequest1))]
     [ModelReaderWriterBuildable(typeof(UpdateMemoryStoreRequest))]
     [ModelReaderWriterBuildable(typeof(UserProfileMemoryItem))]
+    [ModelReaderWriterBuildable(typeof(WebSearchActionSearchSources))]
     [ModelReaderWriterBuildable(typeof(WorkflowAgentDefinition))]
     public partial class AzureAIAgentsContext : ModelReaderWriterContext
     {

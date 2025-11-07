@@ -3,15 +3,15 @@
 #nullable disable
 
 using System;
-using System.ClientModel;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.AI.Agents;
 using OpenAI;
 
-namespace Azure.AI.Agents
+namespace Azure.AI.Projects.OpenAI
 {
-    /// <summary> The AgentConversationCreationOptions. </summary>
+    /// <summary> Create a conversation. </summary>
     public partial class AgentConversationCreationOptions : IJsonModel<AgentConversationCreationOptions>
     {
         /// <param name="writer"> The JSON writer. </param>
@@ -51,12 +51,7 @@ namespace Azure.AI.Agents
             if (Optional.IsCollectionDefined(Items))
             {
                 writer.WritePropertyName("items"u8);
-                writer.WriteStartArray();
-                foreach (OpenAI.Responses.ResponseItem item in Items)
-                {
-                    writer.WriteObjectValue<OpenAI.Responses.ResponseItem>(item, options);
-                }
-                writer.WriteEndArray();
+                this.SerializeItemsValue(writer, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -101,7 +96,7 @@ namespace Azure.AI.Agents
                 return null;
             }
             IDictionary<string, string> metadata = default;
-            IList<OpenAI.Responses.ResponseItem> items = default;
+            IList<global::OpenAI.Responses.ResponseItem> items = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -136,7 +131,7 @@ namespace Azure.AI.Agents
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new AgentConversationCreationOptions(metadata ?? new ChangeTrackingDictionary<string, string>(), items ?? new ChangeTrackingList<OpenAI.Responses.ResponseItem>(), additionalBinaryDataProperties);
+            return new AgentConversationCreationOptions(metadata ?? new ChangeTrackingDictionary<string, string>(), items ?? new ChangeTrackingList<global::OpenAI.Responses.ResponseItem>(), additionalBinaryDataProperties);
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -178,15 +173,5 @@ namespace Azure.AI.Agents
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AgentConversationCreationOptions>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
-
-        /// <param name="agentConversationCreationOptions"> The <see cref="AgentConversationCreationOptions"/> to serialize into <see cref="BinaryContent"/>. </param>
-        public static implicit operator BinaryContent(AgentConversationCreationOptions agentConversationCreationOptions)
-        {
-            if (agentConversationCreationOptions == null)
-            {
-                return null;
-            }
-            return BinaryContent.Create(agentConversationCreationOptions, ModelSerializationExtensions.WireOptions);
-        }
     }
 }

@@ -38,15 +38,15 @@ namespace OpenAI
         }
 
         /// <summary> The x-coordinate where the scroll occurred. </summary>
-        public int X { get; set; }
+        public int X { get; }
 
         /// <summary> The y-coordinate where the scroll occurred. </summary>
-        public int Y { get; set; }
+        public int Y { get; }
 
         /// <summary> The horizontal scroll distance. </summary>
-        public int ScrollX { get; set; }
+        public int ScrollX { get; }
 
         /// <summary> The vertical scroll distance. </summary>
-        public int ScrollY { get; set; }
+        public int ScrollY { get; }
     }
 }

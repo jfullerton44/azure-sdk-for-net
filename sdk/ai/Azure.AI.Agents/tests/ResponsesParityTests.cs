@@ -9,6 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Microsoft.ClientModel.TestFramework;
 using NUnit.Framework;
+using Azure.AI.Projects.OpenAI;
 using OpenAI;
 using OpenAI.Files;
 using OpenAI.Responses;
@@ -293,7 +294,7 @@ public class ResponsesParityTests : AgentsTestBase
         OpenAIClient openAIClient = agentsClient.GetOpenAIClient(TestOpenAIClientOptions);
         OpenAIResponseClient responseClient = openAIClient.GetOpenAIResponseClient(TestEnvironment.MODELDEPLOYMENTNAME);
 
-        AgentConversation conversation = await agentsClient.GetConversationClient().CreateConversationAsync();
+        AgentConversation conversation = await agentsClient.OpenAI.Conversations.CreateAgentConversationAsync();
         Assert.That(conversation.Id, Does.StartWith("conv_"));
 
         OpenAI.Responses.FunctionTool functionTool = ResponseTool.CreateFunctionTool(

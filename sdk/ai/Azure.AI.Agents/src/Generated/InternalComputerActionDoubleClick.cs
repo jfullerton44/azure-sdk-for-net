@@ -30,9 +30,9 @@ namespace OpenAI
         }
 
         /// <summary> The x-coordinate where the double click occurred. </summary>
-        public int X { get; set; }
+        public int X { get; }
 
         /// <summary> The y-coordinate where the double click occurred. </summary>
-        public int Y { get; set; }
+        public int Y { get; }
     }
 }

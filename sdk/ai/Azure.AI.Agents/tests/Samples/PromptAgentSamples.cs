@@ -9,6 +9,7 @@ using Azure.Identity;
 using NUnit.Framework;
 using OpenAI;
 using OpenAI.Responses;
+using Azure.AI.Projects.OpenAI;
 
 namespace Azure.AI.Agents.Tests.Samples;
 
@@ -72,7 +73,7 @@ public class PromptAgentSamples : AgentsTestBase
         responseCreationOptions.SetAgentReference(AGENT_NAME);
 
         // Optionally, use a conversation to automatically maintain state between calls.
-        AgentConversation conversation = await agentsClient.GetConversationClient().CreateConversationAsync();
+        AgentConversation conversation = await agentsClient.OpenAI.Conversations.CreateAgentConversationAsync();
         responseCreationOptions.SetConversationReference(conversation);
 
         List<ResponseItem> items = [ResponseItem.CreateUserMessageItem("Tell me a one-line story.")];
@@ -125,14 +126,14 @@ public class PromptAgentSamples : AgentsTestBase
             Items = { ResponseItem.CreateSystemMessageItem("Your preferred genre of story today is: horror.") },
             Metadata = { ["foo"] = "bar" },
         };
-        AgentConversation conversation = await agentsClient.GetConversationClient().CreateConversationAsync(conversationOptions);
+        AgentConversation conversation = await agentsClient.OpenAI.Conversations.CreateAgentConversationAsync(conversationOptions);
 
         //
         // Add items to an existing conversation to supplement the interaction state
         //
         string EXISTING_CONVERSATION_ID = conversation.Id;
 
-        _ = await agentsClient.GetConversationClient().CreateConversationItemsAsync(
+        _ = await agentsClient.OpenAI.Conversations.CreateAgentConversationItemsAsync(
             EXISTING_CONVERSATION_ID,
             [ResponseItem.CreateSystemMessageItem("Story theme to use: department of licensing.")]);
 

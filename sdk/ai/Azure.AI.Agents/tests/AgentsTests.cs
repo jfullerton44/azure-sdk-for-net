@@ -10,6 +10,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
+using Azure.AI.Projects.OpenAI;
 using Microsoft.ClientModel.TestFramework;
 using Microsoft.Extensions.Options;
 using NUnit.Framework;
@@ -137,9 +138,10 @@ public class AgentsTests : AgentsTestBase
     public async Task TestConversationCRUD()
     {
         AgentsClient client = GetTestClient();
+        ProjectOpenAIClient openAI = client.GetOpenAIClient(TestOpenAIClientOptions);
 
-        AgentConversation firstConversation = await client.GetConversationClient().CreateConversationAsync();
-        AgentConversation secondConversation = await client.GetConversationClient().CreateConversationAsync(
+        AgentConversation firstConversation = await openAI.Conversations.CreateAgentConversationAsync();
+        AgentConversation secondConversation = await openAI.Conversations.CreateAgentConversationAsync(
             new AgentConversationCreationOptions()
             {
                 Items =
@@ -167,31 +169,31 @@ public class AgentsTests : AgentsTestBase
         Assert.That(secondConversationFooMetadataValue, Is.EqualTo("yes"));
 
         List<ResponseItem> responseItems = [];
-        await foreach (ResponseItem item in client.GetConversationClient().GetConversationItemsAsync(firstConversation.Id))
+        await foreach (ResponseItem item in client.OpenAI.Conversations.GetAgentConversationItemsAsync(firstConversation.Id))
         {
             responseItems.Add(item);
         }
         Assert.That(responseItems, Is.Empty);
-        await foreach (ResponseItem item in client.GetConversationClient().GetConversationItemsAsync(secondConversation.Id))
+        await foreach (ResponseItem item in client.OpenAI.Conversations.GetAgentConversationItemsAsync(secondConversation.Id))
         {
             responseItems.Add(item);
         }
         Assert.That(responseItems, Has.Count.EqualTo(1));
         Assert.That(responseItems[0], Is.InstanceOf<MessageResponseItem>());
 
-        ReadOnlyCollection<ResponseItem> createdItems = await client.GetConversationClient().CreateConversationItemsAsync(
+        ReadOnlyCollection<ResponseItem> createdItems = await client.OpenAI.Conversations.CreateAgentConversationItemsAsync(
                 firstConversation.Id,
                 [ResponseItem.CreateUserMessageItem("Hi there, world!")]);
         Assert.That(createdItems, Has.Count.EqualTo(1));
         responseItems.Clear();
-        await foreach (ResponseItem item in client.GetConversationClient().GetConversationItemsAsync(firstConversation.Id))
+        await foreach (ResponseItem item in client.OpenAI.Conversations.GetAgentConversationItemsAsync(firstConversation.Id))
         {
             responseItems.Add(item);
         }
         Assert.That(responseItems, Has.Count.EqualTo(1));
         Assert.That(responseItems[0], Is.InstanceOf<MessageResponseItem>());
 
-        AgentConversation updatedConversation = await client.GetConversationClient().UpdateConversationAsync(
+        AgentConversation updatedConversation = await client.OpenAI.Conversations.UpdateAgentConversationAsync(
             firstConversation.Id,
             new AgentConversationUpdateOptions()
             {
@@ -202,7 +204,7 @@ public class AgentsTests : AgentsTestBase
             });
         Assert.That(updatedConversation.Metadata, Has.Count.EqualTo(1));
 
-        AgentConversation retrievedConversation = await client.GetConversationClient().GetConversationAsync(firstConversation.Id);
+        AgentConversation retrievedConversation = await client.OpenAI.Conversations.GetAgentConversationAsync(firstConversation.Id);
         Assert.That(retrievedConversation?.Id, Is.EqualTo(firstConversation.Id));
         Assert.That(retrievedConversation.Metadata, Has.Count.EqualTo(1));
     }
@@ -211,9 +213,10 @@ public class AgentsTests : AgentsTestBase
     public async Task TestConversationItemsOrderingWithMultipleMessages()
     {
         AgentsClient client = GetTestClient();
+        ProjectOpenAIClient openAI = client.GetOpenAIClient(TestOpenAIClientOptions);
 
         // Create a conversation
-        AgentConversation conversation = await client.GetConversationClient().CreateConversationAsync();
+        AgentConversation conversation = await client.OpenAI.Conversations.CreateAgentConversationAsync();
         Assert.That(conversation?.Id, Does.StartWith("conv_"));
 
         // Create 40 messages for the conversation
@@ -224,7 +227,7 @@ public class AgentsTests : AgentsTestBase
         }
 
         // Trying to add all 40 at once should fail
-        ClientResultException exceptionFromOperation = Assert.ThrowsAsync<ClientResultException>(async () => _ = await client.GetConversationClient().CreateConversationItemsAsync(conversation.Id, messagesToAdd));
+        ClientResultException exceptionFromOperation = Assert.ThrowsAsync<ClientResultException>(async () => _ = await client.OpenAI.Conversations.CreateAgentConversationItemsAsync(conversation.Id, messagesToAdd));
         Assert.That(exceptionFromOperation.GetRawResponse().Content.ToString(), Does.Contain("20 items"));
 
         List<ResponseItem> firstHalfMessages = [];
@@ -238,16 +241,16 @@ public class AgentsTests : AgentsTestBase
             secondHalfMessages.Add(messagesToAdd[i]);
         }
 
-        ReadOnlyCollection<ResponseItem> createdItems = await client.GetConversationClient().CreateConversationItemsAsync(
+        ReadOnlyCollection<ResponseItem> createdItems = await client.OpenAI.Conversations.CreateAgentConversationItemsAsync(
             conversation.Id,
             firstHalfMessages);
         Assert.That(createdItems, Has.Count.EqualTo(20));
-        createdItems = await client.GetConversationClient().CreateConversationItemsAsync(conversation.Id, secondHalfMessages);
+        createdItems = await client.OpenAI.Conversations.CreateAgentConversationItemsAsync(conversation.Id, secondHalfMessages);
         Assert.That(createdItems, Has.Count.EqualTo(20));
 
         // Test ascending order traversal
         List<AgentResponseItem> ascendingItems = [];
-        await foreach (AgentResponseItem item in client.GetConversationClient().GetConversationItemsAsync(
+        await foreach (AgentResponseItem item in client.OpenAI.Conversations.GetAgentConversationItemsAsync(
             conversation.Id,
             limit: 5,
             order: AgentsListOrder.Asc))
@@ -258,7 +261,7 @@ public class AgentsTests : AgentsTestBase
 
         // Test descending order traversal
         List<AgentResponseItem> descendingItems = [];
-        await foreach (AgentResponseItem item in client.GetConversationClient().GetConversationItemsAsync(
+        await foreach (AgentResponseItem item in client.OpenAI.Conversations.GetAgentConversationItemsAsync(
             conversation.Id,
             limit: 5,
             order: AgentsListOrder.Desc))
@@ -278,7 +281,7 @@ public class AgentsTests : AgentsTestBase
 
         // Verify that we can collect all items consistently
         List<AgentResponseItem> allItems = [];
-        await foreach (AgentResponseItem item in client.GetConversationClient().GetConversationItemsAsync(conversation.Id))
+        await foreach (AgentResponseItem item in client.OpenAI.Conversations.GetAgentConversationItemsAsync(conversation.Id))
         {
             allItems.Add(item);
         }
@@ -286,23 +289,11 @@ public class AgentsTests : AgentsTestBase
     }
 
     [RecordedTest]
-    [Ignore("Operation not working yet")]
-    public async Task TestAgentContainerCRUD()
-    {
-        AgentsClient client = GetTestClient();
-
-        await foreach (AgentContainerOperation agentContainerOperation in client.GetAgentContainerOperationsAsync("fake-agent-name"))
-        {
-            Assert.Fail("Shouldn't have found any container operations for a fake agent!");
-        }
-    }
-
-    [RecordedTest]
     public async Task SimplePromptAgentWithConversation()
     {
         AgentsClient agentsClient = GetTestClient();
         OpenAIClient openAIClient = agentsClient.GetOpenAIClient(TestOpenAIClientOptions);
-        OpenAIResponseClient responseClient = openAIClient.GetOpenAIResponseClient(TestEnvironment.MODELDEPLOYMENTNAME);
+        OpenAIResponseClient responseClient = openAIClient.Responses;
 
         AgentDefinition agentDefinition = new PromptAgentDefinition(TestEnvironment.MODELDEPLOYMENTNAME)
         {
@@ -314,7 +305,7 @@ public class AgentsTests : AgentsTestBase
             definition: agentDefinition,
             options: null
         );
-        AgentConversation conversation = await agentsClient.GetConversationClient().CreateConversationAsync(
+        AgentConversation conversation = await agentsClient.OpenAI.Conversations.CreateAgentConversationAsync(
             new AgentConversationCreationOptions()
             {
                 Items = { ResponseItem.CreateSystemMessageItem("It's currently warm and sunny outside.") },
@@ -336,7 +327,7 @@ public class AgentsTests : AgentsTestBase
     {
         AgentsClient agentsClient = GetTestClient();
         OpenAIClient openAIClient = agentsClient.GetOpenAIClient(TestOpenAIClientOptions);
-        OpenAIResponseClient responseClient = openAIClient.GetOpenAIResponseClient(TestEnvironment.MODELDEPLOYMENTNAME);
+        OpenAIResponseClient responseClient = openAIClient.Responses;
 
         AgentDefinition agentDefinition = new PromptAgentDefinition(TestEnvironment.MODELDEPLOYMENTNAME)
         {
@@ -381,7 +372,7 @@ public class AgentsTests : AgentsTestBase
     {
         AgentsClient agentsClient = GetTestClient();
         OpenAIClient openAIClient = agentsClient.GetOpenAIClient(TestOpenAIClientOptions);
-        OpenAIResponseClient responseClient = openAIClient.GetOpenAIResponseClient(TestEnvironment.MODELDEPLOYMENTNAME);
+        OpenAIResponseClient responseClient = openAIClient.Responses;
 
         AgentVersion agent = await agentsClient.CreateAgentVersionAsync(
             "TestPromptAgentFromDotnetTests2343",
@@ -430,7 +421,7 @@ public class AgentsTests : AgentsTestBase
     {
         AgentsClient agentsClient = GetTestClient();
         OpenAIClient openAIClient = agentsClient.GetOpenAIClient(TestOpenAIClientOptions);
-        OpenAIResponseClient responseClient = openAIClient.GetOpenAIResponseClient(TestEnvironment.MODELDEPLOYMENTNAME);
+        OpenAIResponseClient responseClient = openAIClient.Responses;
 
         AgentDefinition workflowAgentDefinition = WorkflowAgentDefinition.FromYaml(s_HelloWorkflowYaml);
 
@@ -448,7 +439,7 @@ public class AgentsTests : AgentsTestBase
         agentName = newAgentVersion.Name;
         agentVersion = newAgentVersion.Version;
 
-        AgentConversation newConversation = await agentsClient.GetConversationClient().CreateConversationAsync();
+        AgentConversation newConversation = await agentsClient.OpenAI.Conversations.CreateAgentConversationAsync();
 
         ResponseCreationOptions responseOptions = new();
         responseOptions.SetAgentReference(agentName, agentVersion);
@@ -475,7 +466,7 @@ public class AgentsTests : AgentsTestBase
     {
         AgentsClient agentsClient = GetTestClient();
         OpenAIClient openAIClient = agentsClient.GetOpenAIClient(TestOpenAIClientOptions);
-        OpenAIResponseClient responseClient = openAIClient.GetOpenAIResponseClient(TestEnvironment.MODELDEPLOYMENTNAME);
+        OpenAIResponseClient responseClient = openAIClient.Responses;
 
         AgentDefinition workflowAgentDefinition = WorkflowAgentDefinition.FromYaml(s_HelloWorkflowYaml);
 
@@ -493,7 +484,7 @@ public class AgentsTests : AgentsTestBase
         agentName = newAgentVersion.Name;
         agentVersion = newAgentVersion.Version;
 
-        AgentConversation newConversation = await agentsClient.GetConversationClient().CreateConversationAsync();
+        AgentConversation newConversation = await agentsClient.OpenAI.Conversations.CreateAgentConversationAsync();
 
         ResponseCreationOptions responseOptions = new();
         responseOptions.SetAgentReference(agentName, agentVersion);
@@ -598,7 +589,7 @@ public class AgentsTests : AgentsTestBase
             {
                 Items = { userItem, agentItem },
             };
-            AgentConversation conv = await CreateConversation(client, opts: conversationOptions);
+            AgentConversation conv = await CreateConversation(client, conversationOptions);
             updateResult = await memoryClient.UpdateMemoriesAsync(store.Id, scope, conv.Id);
         }
         else
@@ -625,8 +616,7 @@ public class AgentsTests : AgentsTestBase
             definition: await GetAgentToolDefinition(toolType, openAIClient),
             options: null
         );
-        OpenAIResponseClient responseClient = openAIClient.GetOpenAIResponseClient(
-            TestEnvironment.MODELDEPLOYMENTNAME);
+        OpenAIResponseClient responseClient = openAIClient.Responses;
         AgentReference agentReference = new(name: agentVersion.Name)
         {
             Version = agentVersion.Version,
@@ -740,7 +730,7 @@ public class AgentsTests : AgentsTestBase
     {
         AgentsClient agentsClient = GetTestClient();
         OpenAIClient openAIClient = agentsClient.GetOpenAIClient(TestOpenAIClientOptions);
-        OpenAIResponseClient responseClient = openAIClient.GetOpenAIResponseClient(TestEnvironment.MODELDEPLOYMENTNAME);
+        OpenAIResponseClient responseClient = openAIClient.Responses;
 
         ResponseCreationOptions responseOptions = new()
         {
@@ -769,6 +759,10 @@ public class AgentsTests : AgentsTestBase
             );
 
             responseOptions.SetAgentReference(agentVersion);
+        }
+        else
+        {
+            responseOptions.Model = TestEnvironment.MODELDEPLOYMENTNAME;
         }
 
         List<ResponseItem> inputItems = [ResponseItem.CreateUserMessageItem("Hello, model!")];
@@ -799,7 +793,7 @@ public class AgentsTests : AgentsTestBase
     {
         AgentsClient agentsClient = GetTestClient();
         OpenAIClient openAIClient = agentsClient.GetOpenAIClient(TestOpenAIClientOptions);
-        OpenAIResponseClient responseClient = openAIClient.GetOpenAIResponseClient(TestEnvironment.MODELDEPLOYMENTNAME);
+        OpenAIResponseClient responseClient = openAIClient.Responses;
 
         CancellationTokenSource cts = new(TimeSpan.FromSeconds(60));
 
@@ -838,7 +832,7 @@ public class AgentsTests : AgentsTestBase
         // Using a conversation: here, a new conversation is created for this interaction.
         if (persistenceMode == TestItemPersistenceMode.UsingConversations)
         {
-            AgentConversation conversation = await agentsClient.GetConversationClient().CreateConversationAsync(options: null, cts.Token);
+            AgentConversation conversation = await agentsClient.OpenAI.Conversations.CreateAgentConversationAsync(options: null, cts.Token);
             responseCreationOptions.SetConversationReference(conversation);
         }
         else if (persistenceMode == TestItemPersistenceMode.UsingPreviousResponseId)

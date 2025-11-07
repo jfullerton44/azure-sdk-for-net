@@ -5,9 +5,9 @@
 using System;
 using System.Collections.Generic;
 
-namespace Azure.AI.Agents
+namespace Azure.AI.Projects.OpenAI
 {
-    /// <summary> The AgentConversationUpdateOptions. </summary>
+    /// <summary> Update a conversation. </summary>
     public partial class AgentConversationUpdateOptions
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
